@@ -1,8 +1,27 @@
-# Digital Dignity social media assets
+# Digital Dignity social media tools
 
-Public media for Buffer posts, served via https://dd-media.digitaldignity.workers.dev/<path>
-(e.g. /media/2026-12-14-tip.jpg for files in media/).
+Brand: black background, gold #E5AB33, white Poppins text. Rendered in headless Chrome (Playwright).
 
-- `brand.py` – image cards (1080×1350): `brand.card(spec, "logo.png", out)`
-- `reel.py` – 9:16 reels with Kokoro voice: `KOKORO_DIR=<dir with kokoro.onnx, voices.bin> python3 reel.py spec.json out.mp4` (see `example_reel.json`)
-- `media/` – weekly rendered files, named `YYYY-MM-DD-<slug>.(jpg|mp4)`
+## Image cards (1080x1350) — `design.py`
+```
+python3 -c "import design; design.card(spec, 'media/2026-12-15-slug.jpg')"
+```
+Markup in any text: `*gold words*`, `_marker highlight_`. Common keys: `template`, `series` (top-right pill), `kicker`, `headline`, `body`, `cta` (footer button).
+
+| template | use for | extra keys |
+|---|---|---|
+| `statement` | bold tip / opinion | `ghost` (big outline number/word) |
+| `panel` | UI-style list (lead log, audit, checklist) | `panel_title`, `rows: [{label, tag, good?}]` |
+| `myth` | myth vs reality | `myth`, `points: [..]` |
+| `cta` | consultation / tool offer | `tiles: [{icon, label}]`, `button` |
+
+Icons (`design.ICONS`): target, chart, clock, page, search, users, phone, calendar, megaphone, funnel, check, x, arrow, spark.
+
+## Reels (1080x1920) — `reel.py`
+```
+export KOKORO_DIR=~/kokoro; python3 reel.py spec.json media/2026-12-16-slug.mp4
+```
+Spec: `logo`, `voice`, `series`, `scenes`. Scene: `kicker`, `headline` (*gold*), `say` (spoken), `cap` (on-screen caption if different), `items` (animated checklist), `icon` (big glowing icon when no items), `button` (pulsing CTA, use on the last scene).
+Motion: word-by-word headline reveal, karaoke captions synced to the voice, progress bar, drifting background. ~3 min render for a 20 s reel.
+
+`brand.py` holds the logo keying (and the old v1 card renderer).

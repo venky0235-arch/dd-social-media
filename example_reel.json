@@ -4,27 +4,18 @@
  "scenes": [
   {
    "kicker": "Myth vs Reality",
-   "headline": "Spending more on ads, but leads aren’t growing?",
-   "highlight": [
-    "leads"
-   ],
+   "headline": "Spending more on ads, but *leads aren't growing?*",
    "say": "Spending more on ads, but your leads aren't growing?"
   },
   {
    "kicker": "The truth",
-   "headline": "More budget won’t fix a leaky funnel.",
-   "highlight": [
-    "leaky",
-    "funnel"
-   ],
-   "say": "Here's the truth. More budget won't fix a leaky funnel."
+   "headline": "More budget won't fix a *leaky funnel.*",
+   "say": "Here's the truth. More budget won't fix a leaky funnel.",
+   "icon": "funnel"
   },
   {
    "kicker": "Check these first",
-   "headline": "Before you scale:",
-   "highlight": [
-    "scale"
-   ],
+   "headline": "Check these *before you scale:*",
    "items": [
     "Your landing page",
     "Your tracking",
@@ -33,13 +24,12 @@
    "say": "Check three things first. Your landing page. Your tracking. And how fast you follow up."
   },
   {
-   "kicker": "Stop guessing. Start growing.",
-   "headline": "Fix the leaks. Then scale.",
-   "highlight": [
-    "scale"
-   ],
+   "kicker": "Growth Consultation",
+   "headline": "Fix the leaks. *Then scale.*",
    "say": "Fix the leaks. Then scale. Book a growth consultation at digital dignity dot in.",
-   "cap": "Fix the leaks. Then scale. Book a Growth Consultation at digitaldignity.in"
+   "cap": "Fix the leaks. Then scale. Book a Growth Consultation at digitaldignity.in",
+   "button": "Book a Growth Consultation"
   }
- ]
+ ],
+ "series": "Myth vs Reality"
 }

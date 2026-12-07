@@ -1,122 +1,152 @@
-"""Render a 9:16 Digital Dignity reel: per-scene Kokoro voice + animated text, ffmpeg per scene, concat."""
-import json, os, subprocess, sys
+"""Render a 9:16 Digital Dignity reel (v2): Kokoro voice per scene + HTML/CSS motion design
+captured frame by frame in headless Chrome, encoded with ffmpeg, scenes concatenated.
+
+Usage: python3 reel.py spec.json out.mp4   (spec format: see example_reel.json / README)
+Spec keys: logo, voice, series (top-right pill), scenes.
+Scene keys: kicker, headline (*gold* markup ok), highlight, say, cap, items, button, icon (design.ICONS name).
+"""
+import html, json, os, re, subprocess, sys
 import numpy as np
 import soundfile as sf
-from PIL import Image, ImageDraw
-from kokoro_onnx import Kokoro
-import brand
-from brand import GOLD, WHITE, SOFT, font, wrap, text_block, spaced
+import design
+from design import fmt, icon
 
 W, H, FPS = 1080, 1920, 30
-WORK = os.environ.get("KOKORO_DIR", os.path.expanduser("~/dd/work"))  # holds kokoro.onnx + voices.bin
+WORK = os.environ.get("KOKORO_DIR", os.path.expanduser("~/kokoro"))  # holds kokoro.onnx + voices.bin
 
 
-def ease(t):  # 0..1 -> eased 0..1
-    t = max(0.0, min(1.0, t))
-    return 1 - (1 - t) ** 3
+def words_html(text, hl=()):
+    """Split into per-word spans, keeping *gold* runs gold across words."""
+    hl = {w.lower().strip(".,?!") for w in hl}
+    out, gold = [], False
+    for tok in text.replace("'", "’").split():
+        start, end = tok.startswith("*"), tok.endswith("*") and len(tok) > 1
+        word = tok.strip("*")
+        g = gold or start or word.lower().strip(".,?!’") in hl
+        cls = "gold" if g else ""
+        out.append(f'<span class="w {cls}">{html.escape(word, quote=False)}</span>')
+        gold = (gold or start) and not end
+    return out
 
 
-def layer(draw_fn):
-    im = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-    draw_fn(ImageDraw.Draw(im))
-    return im
+def scene_html(sc, dur, speech, t0, total, logo_src, last, idx=0, series=""):
+    hw = words_html(sc["headline"], sc.get("highlight", []))
+    head = " ".join(f'<span style="animation-delay:{.25 + i * .07:.2f}s">{w}</span>' for i, w in enumerate(hw))
+    n_items = len(sc.get("items", []))
+    times = sc.get("item_times") or [0.7 + k * max(.5, dur - 1.6) / max(1, n_items) for k in range(n_items)]
+    items = "".join(
+        f'<div class="it glass" style="animation-delay:{st:.2f}s"><span class="ck">{icon("check", 34, 2.6)}</span>'
+        f'{fmt(it)}</div>' for it, st in zip(sc.get("items", []), times))
+    cap_words = (sc.get("cap") or sc["say"]).split()
+    lens = np.cumsum([0] + [len(w) + 1 for w in cap_words])
+    span = max(.5, speech - .15)
+    cap = " ".join(
+        f'<span class="cw" style="animation-delay:{.1 + span * lens[i] / lens[-1]:.2f}s;'
+        f'animation-duration:{max(.12, span * (lens[i + 1] - lens[i]) / lens[-1]):.2f}s">'
+        f'{html.escape(w, quote=False)}</span>' for i, w in enumerate(cap_words))
+    button = sc.get("button") or ""
+    btn = (f'<div class="btnwrap"><span class="cta big">{html.escape(button)}{icon("arrow", 34, 2.6)}</span></div>'
+           if button else "")
+    ghost = "" if (n_items or button) else (
+        f'<div class="ghost gh">{idx + 1:02d}</div>' if not sc.get("icon") else
+        f'<div class="ring">{icon(sc["icon"], 220, 1.2)}</div>')
+    p0, p1 = t0 / total * 100, (t0 + dur) / total * 100
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{design.base_css(W, H)}
+@keyframes drift{{from{{background-position:0 0,0 0}}to{{background-position:0 -72px,-72px 0}}}}
+@keyframes float{{0%{{transform:translate(0,0)}}100%{{transform:translate(-90px,70px)}}}}
+@keyframes zoom{{from{{transform:scale(1)}}to{{transform:scale(1.035)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(46px);filter:blur(10px)}}to{{opacity:1;transform:none;filter:blur(0)}}}}
+@keyframes slide{{from{{opacity:0;transform:translateX(-70px)}}to{{opacity:1;transform:none}}}}
+@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes bar{{from{{width:{p0:.2f}%}}to{{width:{p1:.2f}%}}}}
+@keyframes say{{0%{{color:rgba(245,242,236,.42)}}1%{{color:#F6CB61;text-shadow:0 0 24px rgba(229,171,51,.6)}}
+  99%{{color:#F6CB61;text-shadow:0 0 24px rgba(229,171,51,.6)}}100%{{color:#F5F2EC;text-shadow:none}}}}
+@keyframes pulse{{0%,100%{{box-shadow:0 12px 40px rgba(229,171,51,.30)}}50%{{box-shadow:0 12px 70px rgba(229,171,51,.65)}}}}
+.grid{{animation:drift {dur:.2f}s linear both;-webkit-mask-image:radial-gradient(ellipse 80% 45% at 70% 18%,#000,transparent 72%)}}
+.g1{{animation:float {dur:.2f}s ease-in-out both}}
+.stage{{position:absolute;inset:0;animation:zoom {dur:.2f}s linear both}}
+.in{{inset:120px 84px 90px}}
+.prog{{position:absolute;left:0;top:0;height:8px;background:{design.GOLD_GRAD};animation:bar {dur:.2f}s linear both;
+  box-shadow:0 0 18px rgba(229,171,51,.7)}}
+header img{{height:84px}}
+main{{justify-content:flex-start;padding-top:190px}}
+.kick{{font-size:30px;animation:fade .5s both}}
+h1{{font-size:{108 if len(sc['headline']) < 34 else 94}px;line-height:1.06}}
+h1>span{{display:inline-block;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}}
+.its{{display:grid;gap:22px;margin-top:60px}}
+.it{{display:flex;align-items:center;gap:26px;font-size:44px;font-weight:500;padding:28px 32px;border-radius:26px;
+  animation:slide .45s cubic-bezier(.2,.8,.2,1) both}}
+.ck{{width:64px;height:64px;border-radius:18px;display:grid;place-items:center;color:#140f06;background:{design.GOLD_GRAD};flex:none}}
+.capbox{{position:absolute;left:84px;right:84px;bottom:250px;text-align:center;font-weight:700;font-size:54px;line-height:1.32;
+  padding:30px 34px;border-radius:30px;background:rgba(6,5,4,.62);border:1px solid rgba(229,171,51,.22);animation:fade .3s both}}
+.cw{{animation-name:say;animation-fill-mode:both;animation-timing-function:linear}}
+.btnwrap{{margin-top:70px;animation:rise .6s .6s both}}
+.big{{font-size:40px;padding:30px 44px 30px 50px;animation:pulse 1.6s ease-in-out infinite}}
+.gh{{font-size:620px;right:-40px;top:900px;animation:fade 1s .3s both}}
+.ring{{position:absolute;left:50%;top:1010px;margin-left:-190px;width:380px;height:380px;border-radius:50%;display:grid;
+  place-items:center;color:#F3C969;border:1.5px solid rgba(229,171,51,.45);animation:rise .7s .4s both;
+  background:radial-gradient(circle,rgba(229,171,51,.22),rgba(229,171,51,.02) 70%);box-shadow:0 0 120px rgba(229,171,51,.25)}}
+footer{{border:0;justify-content:center}} .site{{font-size:36px;color:#BFB7A9}}
+</style></head><body><div class="c"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>{ghost}
+<div class="stage"><div class="in"><header><img src="{design.logo_uri(logo_src)}">
+<span class="pill"><i></i>{html.escape(series or sc.get('kicker', ''))}</span></header>
+<main><div class="kick">{'Stop guessing. Start growing.' if last else html.escape(sc.get('kicker', ''))}</div>
+<h1>{head}</h1><div class="its">{items}</div>{btn}</main>
+<footer><span class="site"><span class="dot"></span>digitaldignity.in</span></footer></div></div>
+<div class="capbox">{cap}</div><div class="prog"></div><div class="grain"></div></div></body></html>"""
 
 
-def render_scene(i, sc, base, voice, kokoro, outdir):
-    audio, sr = kokoro.create(sc["say"], voice=voice, speed=1.0, lang="en-us")
-    pad = int(sr * 0.35)
-    audio = np.concatenate([np.zeros(int(sr * 0.1)), audio, np.zeros(pad)])
-    wav = f"{outdir}/a{i}.wav"
-    sf.write(wav, audio, sr)
-    dur = len(audio) / sr
-    hl_set = set(x.lower() for x in sc.get("highlight", []))
+def voice(kokoro, text, v, path):
+    audio, sr = kokoro.create(text, voice=v, speed=1.0, lang="en-us")
+    speech = .1 + len(audio) / sr
+    audio = np.concatenate([np.zeros(int(sr * .1)), audio, np.zeros(int(sr * .45))])
+    sf.write(path, audio, sr)
+    return len(audio) / sr, speech
 
-    # static text layers built once; animated by offset/alpha per frame
-    def kicker(d):
-        spaced(d, (0, 560), sc["kicker"].upper(), font("Bold", 38), GOLD, 9, W)
 
-    def headline(d):
-        f = font("Bold", 92)
-        text_block(d, wrap(d, sc["headline"], f, W - 140), f, WHITE, 650, W, 18, hl_set)
-
-    items = []
-    for j, it in enumerate(sc.get("items", [])):
-        def item(d, it=it, j=j):
-            f = font("Medium", 52)
-            y = 1060 + j * 110
-            d.ellipse((150, y + 8, 200, y + 58), outline=GOLD, width=5)
-            d.line((162, y + 34, 173, y + 46, 190, y + 20), fill=GOLD, width=6)
-            d.text((230, y), it, font=f, fill=WHITE)
-        items.append(layer(item))
-
-    def caption(d):
-        f = font("Bold", 50)
-        lines = wrap(d, sc.get("cap", sc["say"]), f, W - 160)
-        y = H - 330 - (len(lines) - 1) * 66
-        for ln in lines:
-            tw = d.textlength(ln, font=f)
-            d.rounded_rectangle(((W - tw) / 2 - 22, y - 8, (W + tw) / 2 + 22, y + 64), 14, fill=(0, 0, 0, 150))
-            d.text((W / 2, y + 28), ln, font=f, fill=WHITE, anchor="mm")
-            y += 76
-
-    L_k, L_h, L_c = layer(kicker), layer(headline), layer(caption)
+def capture(page, html_str, dur, wav, out):
+    page.set_content(html_str)
+    page.evaluate("document.fonts.ready.then(()=>1)")
+    page.evaluate("document.getAnimations().forEach(a=>a.pause())")
     n = int(round(dur * FPS))
-    tmp = f"{outdir}/s{i}.tmp.mp4"
-    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "rawvideo", "-pix_fmt", "rgb24",
-                          "-s", f"{W}x{H}", "-r", str(FPS), "-i", "-", "-i", wav,
-                          "-c:v", "libx264", "-preset", "veryfast", "-crf", "20", "-pix_fmt", "yuv420p",
-                          "-c:a", "aac", "-b:a", "160k", "-ar", "48000", "-ac", "2", "-shortest", tmp],
-                         stdin=subprocess.PIPE)
-    item_times = sc.get("item_times") or [0.6 + k * (dur - 1.0) / max(1, len(items)) for k in range(len(items))]
-    for fno in range(n):
-        t = fno / FPS
-        frame = base.copy()
-        for L, start, rise in ((L_k, 0.0, 30), (L_h, 0.15, 60), (L_c, 0.0, 0)):
-            e = ease((t - start) / 0.45)
-            if e <= 0:
-                continue
-            a = L.getchannel("A").point(lambda v, e=e: int(v * e))
-            shifted = Image.new("RGBA", (W, H), (0, 0, 0, 0))
-            shifted.paste(L, (0, int(rise * (1 - e))))
-            m = Image.new("L", (W, H), 0); m.paste(a, (0, int(rise * (1 - e))))
-            frame.paste(shifted.convert("RGB"), (0, 0), m)
-        for L, st in zip(items, item_times):
-            e = ease((t - st) / 0.35)
-            if e > 0:
-                m = L.getchannel("A").point(lambda v, e=e: int(v * e))
-                frame.paste(L.convert("RGB"), (int(-40 * (1 - e)), 0), m)
-        p.stdin.write(frame.tobytes())
+    p = subprocess.Popen(["ffmpeg", "-y", "-loglevel", "error", "-f", "image2pipe", "-framerate", str(FPS),
+                          "-c:v", "mjpeg", "-i", "-", "-i", wav, "-c:v", "libx264", "-preset", "veryfast",
+                          "-crf", "19", "-pix_fmt", "yuv420p", "-r", str(FPS), "-c:a", "aac", "-b:a", "160k",
+                          "-ar", "48000", "-ac", "2", "-shortest", out], stdin=subprocess.PIPE)
+    for f in range(n):
+        page.evaluate("t=>document.getAnimations().forEach(a=>a.currentTime=t)", f * 1000 / FPS)
+        p.stdin.write(page.screenshot(type="jpeg", quality=92))
     p.stdin.close()
     if p.wait() != 0:
-        sys.exit(f"scene {i} failed")
-    final = f"{outdir}/s{i}.mp4"
-    os.replace(tmp, final)
-    return final
-
-
-def make_base(logo_src):
-    bg = brand.background(W, H).convert("RGB")
-    lg = brand.logo(logo_src, full=False)
-    lw = 560
-    lg = lg.resize((lw, int(lg.height * lw / lg.width)), Image.LANCZOS)
-    bg.paste(lg, ((W - lw) // 2, 170), lg)
-    d = ImageDraw.Draw(bg)
-    d.text((W / 2, H - 120), "digitaldignity.in", font=font("Medium", 40), fill=SOFT, anchor="mm")
-    return bg
+        sys.exit(f"encode failed: {out}")
+    return out
 
 
 def main(spec_path, out):
+    from kokoro_onnx import Kokoro
+    from playwright.sync_api import sync_playwright
     spec = json.load(open(spec_path))
+    logo_src = spec.get("logo", os.path.join(design.HERE, "logo.png"))
     outdir = os.path.splitext(out)[0] + "_parts"
     os.makedirs(outdir, exist_ok=True)
     kokoro = Kokoro(f"{WORK}/kokoro.onnx", f"{WORK}/voices.bin")
-    base = make_base(spec["logo"])
-    files = [render_scene(i, sc, base, spec.get("voice", "am_michael"), kokoro, outdir)
-             for i, sc in enumerate(spec["scenes"])]
+    scenes = spec["scenes"]
+    audio = [voice(kokoro, sc["say"], spec.get("voice", "am_michael"), f"{outdir}/a{i}.wav")
+             for i, sc in enumerate(scenes)]
+    total, t0, files = sum(d for d, _ in audio), 0.0, []
+    with sync_playwright() as pw:
+        b = pw.chromium.launch(executable_path=design.chrome_path())
+        page = b.new_page(viewport={"width": W, "height": H})
+        for i, (sc, (dur, speech)) in enumerate(zip(scenes, audio)):
+            h = scene_html(sc, dur, speech, t0, total, logo_src, i == len(scenes) - 1, i,
+                           spec.get("series", "Stop Guessing"))
+            files.append(capture(page, h, dur, f"{outdir}/a{i}.wav", f"{outdir}/s{i}.mp4"))
+            t0 += dur
+        b.close()
     with open(f"{outdir}/list.txt", "w") as fh:
         fh.writelines(f"file '{os.path.abspath(f)}'\n" for f in files)
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0",
-                    "-i", f"{outdir}/list.txt", "-c", "copy", "-movflags", "+faststart", out], check=True)
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", f"{outdir}/list.txt",
+                    "-c", "copy", "-movflags", "+faststart", out], check=True)
     return out
 
 
