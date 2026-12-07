@@ -1,0 +1,45 @@
+{
+ "logo": "logo.png",
+ "voice": "am_michael",
+ "scenes": [
+  {
+   "kicker": "Myth vs Reality",
+   "headline": "Spending more on ads, but leads aren’t growing?",
+   "highlight": [
+    "leads"
+   ],
+   "say": "Spending more on ads, but your leads aren't growing?"
+  },
+  {
+   "kicker": "The truth",
+   "headline": "More budget won’t fix a leaky funnel.",
+   "highlight": [
+    "leaky",
+    "funnel"
+   ],
+   "say": "Here's the truth. More budget won't fix a leaky funnel."
+  },
+  {
+   "kicker": "Check these first",
+   "headline": "Before you scale:",
+   "highlight": [
+    "scale"
+   ],
+   "items": [
+    "Your landing page",
+    "Your tracking",
+    "Your follow-up speed"
+   ],
+   "say": "Check three things first. Your landing page. Your tracking. And how fast you follow up."
+  },
+  {
+   "kicker": "Stop guessing. Start growing.",
+   "headline": "Fix the leaks. Then scale.",
+   "highlight": [
+    "scale"
+   ],
+   "say": "Fix the leaks. Then scale. Book a growth consultation at digital dignity dot in.",
+   "cap": "Fix the leaks. Then scale. Book a Growth Consultation at digitaldignity.in"
+  }
+ ]
+}
