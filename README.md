@@ -10,6 +10,7 @@ Markup in any text: `*gold words*`, `_marker highlight_`. Common keys: `template
 
 | template | use for | extra keys |
 |---|---|---|
+| `photo` | stock photo on top, headline below | `photo` (photos/<slug>.jpg) |
 | `statement` | bold tip / opinion | `ghost` (big outline number/word) |
 | `panel` | UI-style list (lead log, audit, checklist) | `panel_title`, `rows: [{label, tag, good?}]` |
 | `myth` | myth vs reality | `myth`, `points: [..]` |
@@ -21,7 +22,13 @@ Icons (`design.ICONS`): target, chart, clock, page, search, users, phone, calend
 ```
 export KOKORO_DIR=~/kokoro; python3 reel.py spec.json media/2026-12-16-slug.mp4
 ```
-Spec: `logo`, `voice`, `series`, `scenes`. Scene: `kicker`, `headline` (*gold*), `say` (spoken), `cap` (on-screen caption if different), `items` (animated checklist), `icon` (big glowing icon when no items), `button` (pulsing CTA, use on the last scene).
+Spec: `logo`, `voice`, `series`, `scenes`. Scene: `kicker`, `headline` (*gold*), `say` (spoken), `cap` (on-screen caption if different), `items` (animated checklist), `icon` (big glowing icon when no items), `button` (pulsing CTA, use on the last scene), `photo` (full-screen photo background).
 Motion: word-by-word headline reveal, karaoke captions synced to the voice, progress bar, drifting background. ~3 min render for a 20 s reel.
 
 `brand.py` holds the logo keying (and the old v1 card renderer).
+
+## Stock photos (Pexels) — `photos/`
+1. Add lines `slug | search query` to `photos/requests.txt` (e.g. `2026-12-15-clinic | indian doctor clinic reception`), commit and push.
+2. The `stock-photos` GitHub Action downloads a new portrait photo for each slug into `photos/<slug>.jpg` (+ credit in `.txt`, used IDs in `used.txt` so photos never repeat). Takes ~1 min; then `git pull`.
+3. Use it as `photo="photos/<slug>.jpg"` in a card or reel scene.
+Needs the repo secret `PEXELS_API_KEY` (free key from pexels.com/api). Pexels photos are free for commercial use; credit is optional.

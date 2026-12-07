@@ -3,7 +3,7 @@ captured frame by frame in headless Chrome, encoded with ffmpeg, scenes concaten
 
 Usage: python3 reel.py spec.json out.mp4   (spec format: see example_reel.json / README)
 Spec keys: logo, voice, series (top-right pill), scenes.
-Scene keys: kicker, headline (*gold* markup ok), highlight, say, cap, items, button, icon (design.ICONS name).
+Scene keys: kicker, headline (*gold* markup ok), highlight, say, cap, items, button, icon (design.ICONS name), photo (photos/<slug>.jpg, full-screen background).
 """
 import html, json, os, re, subprocess, sys
 import numpy as np
@@ -50,6 +50,10 @@ def scene_html(sc, dur, speech, t0, total, logo_src, last, idx=0, series=""):
     ghost = "" if (n_items or button) else (
         f'<div class="ghost gh">{idx + 1:02d}</div>' if not sc.get("icon") else
         f'<div class="ring">{icon(sc["icon"], 220, 1.2)}</div>')
+    bgphoto = (f'<div class="bgp" style="background-image:url({design.photo_uri(sc["photo"])})"></div>'
+               if sc.get("photo") else "")
+    if bgphoto:
+        ghost = ""
     p0, p1 = t0 / total * 100, (t0 + dur) / total * 100
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{design.base_css(W, H)}
 @keyframes drift{{from{{background-position:0 0,0 0}}to{{background-position:0 -72px,-72px 0}}}}
@@ -86,9 +90,12 @@ h1>span{{display:inline-block;animation:rise .55s cubic-bezier(.2,.8,.2,1) both}
 .ring{{position:absolute;left:50%;top:1010px;margin-left:-190px;width:380px;height:380px;border-radius:50%;display:grid;
   place-items:center;color:#F3C969;border:1.5px solid rgba(229,171,51,.45);animation:rise .7s .4s both;
   background:radial-gradient(circle,rgba(229,171,51,.22),rgba(229,171,51,.02) 70%);box-shadow:0 0 120px rgba(229,171,51,.25)}}
+.bgp{{position:absolute;inset:0;background-size:cover;background-position:center;animation:fade .6s both}}
+.bgp:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,4,.88) 0%,rgba(6,5,4,.55) 35%,
+  rgba(6,5,4,.45) 60%,rgba(6,5,4,.92) 100%)}}
 footer{{border:0;justify-content:center}} .site{{font-size:36px;color:#BFB7A9}}
 </style></head><body><div class="c"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>{ghost}
-<div class="stage"><div class="in"><header><img src="{design.logo_uri(logo_src)}">
+<div class="stage">{bgphoto}<div class="in"><header><img src="{design.logo_uri(logo_src)}">
 <span class="pill"><i></i>{html.escape(series or sc.get('kicker', ''))}</span></header>
 <main><div class="kick">{'Stop guessing. Start growing.' if last else html.escape(sc.get('kicker', ''))}</div>
 <h1>{head}</h1><div class="its">{items}</div>{btn}</main>

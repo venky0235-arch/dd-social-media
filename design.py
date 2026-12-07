@@ -189,7 +189,28 @@ def t_cta(s, hl):
 <div><span class="cta big">{html.escape(s.get('button', 'Book a Growth Consultation'))}{icon('arrow', 30, 2.6)}</span></div>"""
 
 
-TEMPLATES = {"statement": t_statement, "panel": t_panel, "myth": t_myth, "cta": t_cta}
+def t_photo(s, hl):
+    """Full-bleed stock photo on top, fading into the dark brand canvas; headline below."""
+    return f"""<style>
+.ph-img{{position:absolute;left:0;right:0;top:0;height:68%;background:url({photo_uri(s['photo'])}) center/cover;
+  filter:saturate(.85) contrast(1.05)}}
+.ph-img:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,4,.55) 0%,rgba(6,5,4,.05) 22%,
+  rgba(6,5,4,.15) 55%,#080706 100%)}}
+.ph-tint{{position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(135deg,rgba(229,171,51,.20),transparent 55%);
+  mix-blend-mode:soft-light}}
+main.ph{{justify-content:flex-end;padding-bottom:34px}}
+</style>
+<div class="kick">{fmt(s.get('kicker'))}</div>
+<h1 style="font-size:84px">{fmt(s['headline'], hl)}</h1>
+<p class="body" style="margin-top:24px;font-size:31px">{fmt(s.get('body'))}</p>"""
+
+
+@lru_cache
+def photo_uri(path):
+    return "data:image/jpeg;base64," + _b64(path if os.path.isabs(path) else os.path.join(HERE, path))
+
+
+TEMPLATES = {"photo": t_photo, "statement": t_statement, "panel": t_panel, "myth": t_myth, "cta": t_cta}
 
 
 def card_html(spec, logo_src, size=(1080, 1350)):
@@ -204,9 +225,9 @@ def card_html(spec, logo_src, size=(1080, 1350)):
     footer_cta = "" if tpl == "cta" else \
         f'<span class="cta">{html.escape(spec.get("cta", "Learn more"))}{icon("arrow", 26, 2.6)}</span>'
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{base_css(w, h)}</style></head><body>
-<div class="c"><div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>{ghost_html}
+<div class="c">{'<div class="ph-img"></div><div class="ph-tint"></div>' if tpl == "photo" else ""}<div class="glow g1"></div><div class="glow g2"></div><div class="grid"></div>{ghost_html}
 <div class="in"><header><img src="{logo_uri(logo_src)}"><span class="pill"><i></i>{html.escape(spec.get('series', tag))}</span></header>
-<main>{inner}</main>
+<main class="{'ph' if tpl == 'photo' else ''}">{inner}</main>
 <footer><span class="site"><span class="dot"></span>digitaldignity.in</span>{footer_cta}</footer></div>
 <div class="grain"></div></div></body></html>"""
 

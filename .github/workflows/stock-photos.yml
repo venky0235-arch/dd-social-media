@@ -1,0 +1,39 @@
+# Downloads Pexels stock photos listed in photos/requests.txt ("slug | search query" per line)
+# into photos/<slug>.jpg, with credit in photos/<slug>.txt. Needs repo secret PEXELS_API_KEY.
+name: stock-photos
+on:
+  push:
+    paths: [photos/requests.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  fetch:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch photos
+        env:
+          KEY: ${{ secrets.PEXELS_API_KEY }}
+        run: |
+          set -euo pipefail
+          [ -n "$KEY" ] || { echo "PEXELS_API_KEY secret is missing"; exit 1; }
+          touch photos/used.txt
+          while IFS='|' read -r slug query; do
+            slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs)
+            [ -z "$slug" ] || [ -z "$query" ] || [ -f "photos/$slug.jpg" ] && continue
+            json=$(curl -sf -H "Authorization: $KEY" -G https://api.pexels.com/v1/search \
+              --data-urlencode "query=$query" -d orientation=portrait -d per_page=20)
+            # first result not used before, so the feed doesn't repeat photos
+            pick=$(echo "$json" | jq -c --rawfile used photos/used.txt \
+              '[.photos[] | select((.id|tostring) as $i | ($used | split("\n") | index($i)) | not)][0] // empty')
+            [ -n "$pick" ] || { echo "no new photo for: $query"; continue; }
+            curl -sfL "$(echo "$pick" | jq -r '.src.large2x')" -o "photos/$slug.jpg"
+            echo "$pick" | jq -r '"Photo by \(.photographer) on Pexels: \(.url)"' > "photos/$slug.txt"
+            echo "$pick" | jq -r '.id' >> photos/used.txt
+            echo "fetched $slug <- $query"
+          done < photos/requests.txt
+      - name: Commit
+        run: |
+          git config user.name "stock-photos bot"; git config user.email "actions@github.com"
+          git add photos && (git diff --cached --quiet || (git commit -m "Stock photos" && git push))
