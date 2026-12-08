@@ -194,11 +194,12 @@ def t_photo(s, hl):
     return f"""<style>
 .ph-img{{position:absolute;left:0;right:0;top:0;height:68%;background:url({photo_uri(s['photo'])}) center/cover;
   filter:saturate(.85) contrast(1.05)}}
-.ph-img:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,4,.55) 0%,rgba(6,5,4,.05) 22%,
+.ph-img:after{{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(6,5,4,.70) 0%,rgba(6,5,4,.05) 24%,
   rgba(6,5,4,.15) 55%,#080706 100%)}}
 .ph-tint{{position:absolute;left:0;right:0;top:0;height:68%;background:linear-gradient(135deg,rgba(229,171,51,.20),transparent 55%);
   mix-blend-mode:soft-light}}
 main.ph{{justify-content:flex-end;padding-bottom:34px}}
+.pill{{background:rgba(8,7,6,.72);backdrop-filter:blur(8px)}}
 </style>
 <div class="kick">{fmt(s.get('kicker'))}</div>
 <h1 style="font-size:84px">{fmt(s['headline'], hl)}</h1>
