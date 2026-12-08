@@ -1,5 +1,12 @@
 # Digital Dignity social media tools
 
+**Current house style (owner's choice, 8 Dec 2026): premium "B Cinematic".**
+- Cards: `python3 -c "import luxe; luxe.card(dict(template='cinematic', series='Google Ads', kicker='...', headline='Text with *gold italic phrase*', photo='photos/<slug>.jpg', body='...', cta='Read the guide'), 'media/<date>-<slug>.jpg')"`
+  (`luxe.py` also has `editorial` = type only, no photo, used as the fallback, and `arch`.)
+- Reels: spec with `"style": "cinematic"`, `"series"`, and a `photo` on every scene → `python3 reel.py spec.json media/<date>-<slug>.mp4`.
+- Fonts in `fonts/` (Cormorant Garamond, Playfair Display, Manrope; SIL OFL).
+The sections below describe the older `design.py` templates, kept for reference only.
+
 Brand: black background, gold #E5AB33, white Poppins text. Rendered in headless Chrome (Playwright).
 
 ## Image cards (1080x1350) — `design.py`
