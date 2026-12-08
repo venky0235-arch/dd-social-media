@@ -104,6 +104,8 @@ TEMPLATES = {"editorial": t_editorial, "cinematic": t_cinematic, "arch": t_arch}
 def card_html(spec, logo_src, size):
     w, h = size
     css = font_css() + BASE % dict(w=w, h=h, gold=GOLD, gt=GOLD_TEXT)
+    if h > 1500:  # 9:16 Story: keep text clear of Instagram's top bar and reply/link-sticker area
+        css += ".in{inset:220px 92px 330px}"
     bg, content = TEMPLATES[spec.get("template", "editorial")](spec)
     no = spec.get("no", "")
     meta = f'<span class="meta">{"N° " + html.escape(no) + " &nbsp;·&nbsp; " if no else ""}<b>{html.escape(spec.get("series", ""))}</b></span>'
