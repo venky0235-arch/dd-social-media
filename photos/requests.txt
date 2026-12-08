@@ -1,2 +1,12 @@
 # slug | Unsplash search query  (one per line; the stock-photos workflow downloads new ones)
 test-office | indian business team meeting office
+2026-12-09-re-agent | indian real estate agent showing apartment to couple
+2026-12-09-re-building | modern residential apartment building india
+2026-12-09-re-phone | man reading message on phone
+2026-12-09-re-keys | handing over house keys
+2026-12-10-meta | indian businessman working on laptop
+2026-12-11-acp-owner | indian business owner thinking office
+2026-12-11-acp-plan | marketing team planning with laptop
+2026-12-11-acp-data | analytics dashboard on laptop screen
+2026-12-11-acp-team | business team meeting modern office
+2026-12-12-consult | business consultation meeting two people
