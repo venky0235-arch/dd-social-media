@@ -2,7 +2,7 @@
 captured frame by frame in headless Chrome, encoded with ffmpeg, scenes concatenated.
 
 Usage: python3 reel.py spec.json out.mp4   (spec format: see example_reel.json / README)
-Spec keys: logo, voice, series (top-right pill), scenes.
+Spec keys: logo, voice, series (top-right label), style ("cinematic" = premium photo style, the default for posts), scenes.
 Scene keys: kicker, headline (*gold* markup ok), highlight, say, cap, items, button, icon (design.ICONS name), photo (photos/<slug>.jpg, full-screen background).
 """
 import html, json, os, re, subprocess, sys
@@ -103,6 +103,71 @@ footer{{border:0;justify-content:center}} .site{{font-size:36px;color:#BFB7A9}}
 <div class="capbox">{cap}</div><div class="prog"></div><div class="grain"></div></div></body></html>"""
 
 
+def scene_html_cine(sc, dur, speech, t0, total, logo_src, last, idx=0, series=""):
+    """Premium 'B Cinematic' scene: full-bleed photo (slow push-in), serif headline, hairline frame, karaoke captions."""
+    import luxe
+    hw = words_html(sc["headline"], sc.get("highlight", []))  # per-word spans; gold runs keep class "gold"
+    head = " ".join(f'<span style="animation-delay:{.3 + i * .08:.2f}s">{w}</span>' for i, w in enumerate(hw))
+    n_items = len(sc.get("items", []))
+    times = sc.get("item_times") or [0.8 + k * max(.5, dur - 1.8) / max(1, n_items) for k in range(n_items)]
+    items = "".join(f'<div class="it" style="animation-delay:{st:.2f}s"><span class="n">{k + 1:02d}</span>{luxe.fmt(it)}</div>'
+                    for k, (it, st) in enumerate(zip(sc.get("items", []), times)))
+    cap_words = (sc.get("cap") or sc["say"]).split()
+    lens = np.cumsum([0] + [len(w) + 1 for w in cap_words])
+    span = max(.5, speech - .15)
+    cap = " ".join(
+        f'<span class="cw" style="animation-delay:{.1 + span * lens[i] / lens[-1]:.2f}s;'
+        f'animation-duration:{max(.12, span * (lens[i + 1] - lens[i]) / lens[-1]):.2f}s">'
+        f'{html.escape(w, quote=False)}</span>' for i, w in enumerate(cap_words))
+    photo = (f'<div class="ph" style="background-image:url({design.photo_uri(sc["photo"])})"></div>'
+             if sc.get("photo") else '<div class="ph plain"></div>')
+    btn = (f'<div class="btn">{html.escape(sc["button"])} &nbsp;→</div>' if sc.get("button") else "")
+    p0, p1 = t0 / total * 100, (t0 + dur) / total * 100
+    G = luxe.GOLD
+    return f"""<!doctype html><html><head><meta charset="utf-8"><style>{luxe.font_css()}
+*{{margin:0;padding:0;box-sizing:border-box}}
+body{{width:{W}px;height:{H}px;overflow:hidden;background:#0A0908;color:#F3EEE6;font-family:Sans,sans-serif}}
+@keyframes push{{from{{transform:scale(1.02)}}to{{transform:scale(1.12)}}}}
+@keyframes rise{{from{{opacity:0;transform:translateY(40px);filter:blur(8px)}}to{{opacity:1;transform:none;filter:blur(0)}}}}
+@keyframes fade{{from{{opacity:0}}to{{opacity:1}}}}
+@keyframes line{{from{{width:0}}to{{width:96px}}}}
+@keyframes bar{{from{{width:{p0:.2f}%}}to{{width:{p1:.2f}%}}}}
+@keyframes say{{0%{{color:rgba(243,238,230,.5)}}1%{{color:#F1D08A}}99%{{color:#F1D08A}}100%{{color:#F3EEE6}}}}
+.c{{position:relative;width:{W}px;height:{H}px;overflow:hidden}}
+.ph{{position:absolute;inset:0;background-size:cover;background-position:center;filter:grayscale(.3) contrast(1.08) brightness(.88);
+  animation:push {dur:.2f}s linear both}}
+.ph.plain{{background:radial-gradient(90% 60% at 80% 10%,#241a0b,#0A0908 65%)}}
+.warm{{position:absolute;inset:0;background:linear-gradient(160deg,rgba(217,164,65,.22),transparent 55%);mix-blend-mode:soft-light}}
+.tone{{position:absolute;inset:0;background:linear-gradient(180deg,rgba(10,9,8,.85) 0%,rgba(10,9,8,.2) 14%,rgba(10,9,8,0) 30%,
+  rgba(10,9,8,.55) 50%,rgba(10,9,8,.92) 68%,#0A0908 100%)}}
+.frame{{position:absolute;inset:40px;border:1px solid rgba(217,164,65,.4)}}
+.prog{{position:absolute;left:40px;top:40px;height:2px;background:{G};animation:bar {dur:.2f}s linear both;max-width:calc(100% - 80px)}}
+.top{{position:absolute;left:96px;right:96px;top:104px;display:flex;justify-content:space-between;align-items:center}}
+.top img{{height:60px}}
+.meta{{font-size:22px;letter-spacing:7px;text-transform:uppercase;color:{G};font-weight:600}}
+.main{{position:absolute;left:96px;right:96px;top:{'760' if n_items else '980'}px}}
+.kick{{font-size:24px;letter-spacing:7px;text-transform:uppercase;color:{G};font-weight:600;animation:fade .6s .1s both}}
+.rule{{height:1px;background:{G};margin:30px 0 34px;animation:line .7s .2s both}}
+h1{{font-family:Display,serif;font-weight:500;font-size:{116 if len(sc['headline']) < 30 else 100}px;line-height:1.0;letter-spacing:-1px}}
+h1>span{{display:inline-block;animation:rise .7s cubic-bezier(.2,.8,.2,1) both}}
+em.g,.w.gold{{font-style:italic;background:{luxe.GOLD_TEXT};-webkit-background-clip:text;background-clip:text;color:transparent;padding-right:.06em}}
+.its{{margin-top:40px;border-top:1px solid rgba(243,238,230,.2)}}
+.it{{display:flex;gap:30px;align-items:baseline;padding:24px 0;border-bottom:1px solid rgba(243,238,230,.2);font-size:40px;font-weight:500;
+  animation:rise .55s cubic-bezier(.2,.8,.2,1) both}}
+.it .n{{font-family:Display,serif;font-style:italic;font-size:44px;color:{G};min-width:56px}}
+.btn{{margin-top:48px;display:inline-block;font-size:30px;letter-spacing:6px;text-transform:uppercase;font-weight:600;color:{G};
+  border-bottom:2px solid {G};padding-bottom:10px;animation:rise .6s .8s both}}
+.cap{{position:absolute;left:96px;right:96px;bottom:150px;font-size:44px;font-weight:600;line-height:1.35;
+  text-shadow:0 2px 18px rgba(0,0,0,.85);animation:fade .3s both}}
+.cw{{animation-name:say;animation-fill-mode:both;animation-timing-function:linear}}
+.site{{position:absolute;left:96px;bottom:92px;font-size:22px;letter-spacing:7px;text-transform:uppercase;color:rgba(243,238,230,.6);font-weight:500}}
+</style></head><body><div class="c">{photo}<div class="warm"></div><div class="tone"></div><div class="frame"></div><div class="prog"></div>
+<div class="top"><img src="{design.logo_uri(logo_src)}"><span class="meta">{html.escape(series)}</span></div>
+<div class="main"><div class="kick">{html.escape(sc.get('kicker', ''))}</div><div class="rule"></div><h1>{head}</h1>
+{'<div class="its">' + items + '</div>' if items else ''}{btn}</div>
+<div class="cap">{cap}</div><div class="site">digitaldignity.in</div></div></body></html>"""
+
+
 def voice(kokoro, text, v, path):
     audio, sr = kokoro.create(text, voice=v, speed=1.0, lang="en-us")
     speech = .1 + len(audio) / sr
@@ -145,8 +210,9 @@ def main(spec_path, out):
         b = pw.chromium.launch(executable_path=design.chrome_path())
         page = b.new_page(viewport={"width": W, "height": H})
         for i, (sc, (dur, speech)) in enumerate(zip(scenes, audio)):
-            h = scene_html(sc, dur, speech, t0, total, logo_src, i == len(scenes) - 1, i,
-                           spec.get("series", "Stop Guessing"))
+            render = scene_html_cine if spec.get("style") == "cinematic" else scene_html
+            h = render(sc, dur, speech, t0, total, logo_src, i == len(scenes) - 1, i,
+                       spec.get("series", "Stop Guessing"))
             files.append(capture(page, h, dur, f"{outdir}/a{i}.wav", f"{outdir}/s{i}.mp4"))
             t0 += dur
         b.close()
