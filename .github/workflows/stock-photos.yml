@@ -23,8 +23,10 @@ jobs:
             slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs)
             case "$slug" in ''|\#*) continue;; esac
             [ -z "$query" ] || [ -f "photos/$slug.jpg" ] && continue
-            json=$(curl -sf -H "Authorization: Client-ID $KEY" -G https://api.unsplash.com/search/photos \
+            code=$(curl -s -o /tmp/res.json -w '%{http_code}' -H "Authorization: Client-ID $KEY" -G https://api.unsplash.com/search/photos \
               --data-urlencode "query=$query" -d orientation=portrait -d per_page=20 -d content_filter=high)
+            [ "$code" = 200 ] || { echo "Unsplash API HTTP $code: $(head -c 300 /tmp/res.json)"; exit 1; }
+            json=$(cat /tmp/res.json)
             # first result not used before, so the feed never repeats a photo
             pick=$(echo "$json" | jq -c --rawfile used photos/used.txt \
               '[.results[] | select(.id as $i | ($used | split("\n") | index($i)) | not)][0] // empty')
