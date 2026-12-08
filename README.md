@@ -5,6 +5,8 @@
   (`luxe.py` also has `editorial` = type only, no photo, used as the fallback, and `arch`.)
 - Reels: spec with `"style": "cinematic"`, `"series"`, and a `photo` on every scene → `python3 reel.py spec.json media/<date>-<slug>.mp4`.
 - Fonts in `fonts/` (Cormorant Garamond, Playfair Display, Manrope; SIL OFL).
+- Pop-out cards (mixed in on Tue/Sat, gold or black): `python3 -c "import pop; pop.card(dict(bg='gold', script='Keep your', headline='Leads *on track*', tagline='...', photo='photos/<slug>.jpg', zoom=1.45, dy=-195, pop_y=.45), 'media/<date>-<slug>.jpg')"`.
+  Needs the cut-out model at `~/models/isnet.onnx` (see `cutout.py`); tune `zoom`/`dy`/`dx`/`pop_y` by looking at the render.
 The sections below describe the older `design.py` templates, kept for reference only.
 
 Brand: black background, gold #E5AB33, white Poppins text. Rendered in headless Chrome (Playwright).
