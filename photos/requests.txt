@@ -11,3 +11,5 @@ test-office | indian business team meeting office
 2026-12-11-acp-team | business team meeting modern office
 2026-12-12-consult | business consultation meeting two people
 2026-12-09-re-interior | modern luxury apartment living room interior
+2026-12-08-leads | indian sales team reviewing leads on laptop
+2026-12-08-leads-alt | indian businesswoman phone call office
