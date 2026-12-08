@@ -27,8 +27,8 @@ Motion: word-by-word headline reveal, karaoke captions synced to the voice, prog
 
 `brand.py` holds the logo keying (and the old v1 card renderer).
 
-## Stock photos (Pexels) — `photos/`
+## Stock photos (Unsplash) — `photos/`
 1. Add lines `slug | search query` to `photos/requests.txt` (e.g. `2026-12-15-clinic | indian doctor clinic reception`), commit and push.
 2. The `stock-photos` GitHub Action downloads a new portrait photo for each slug into `photos/<slug>.jpg` (+ credit in `.txt`, used IDs in `used.txt` so photos never repeat). Takes ~1 min; then `git pull`.
 3. Use it as `photo="photos/<slug>.jpg"` in a card or reel scene.
-Needs the repo secret `PEXELS_API_KEY` (free key from pexels.com/api). Pexels photos are free for commercial use; credit is optional.
+Needs the repo secret `UNSPLASH_ACCESS_KEY` (the Access Key from unsplash.com/developers). Unsplash photos are free for commercial use; put the credit line from photos/<slug>.txt in the caption ("📷 Name on Unsplash").
