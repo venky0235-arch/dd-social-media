@@ -1,0 +1,21 @@
+# Owner's design references
+
+The owner shares reference creatives in chat; each is saved here with the ideas to adopt.
+**The weekly batch reads this file before planning and applies the newest ideas first** (within the brand: gold #E5AB33 / black, honest claims).
+Never copy another brand's layout, wording, characters or photos one-to-one: adopt the idea, make it Digital Dignity's own.
+
+## 2026-12-08 — Nomadz "Influencer Marketing" (nomadz-influencer-window.jpg)
+- One big visual metaphor per post (person leaning out of a window filming = influencer marketing).
+- Saturated single-colour background (bold yellow) → our GOLD background. Owner liked the gold version best.
+- Huge two-tier headline: bold condensed word + heavier second line; one-line punchy tagline under the visual.
+- Subject breaks out of a frame (window) → our pop-out phone in pop.py.
+- Small logo top-left, campaign mark top-right, carousel (3/4).
+
+## 2026-12-08 — Treasure Creatives "Keep your BRAND on track" (treasure-creatives-train-phone.jpg)
+- Dark charcoal background + yellow headline (→ our BLACK pop-out variant).
+- Script accent above a big bold word ("Keep your" / "BRAND"), with a thin line and "ON TRACK" between rules.
+- Object bursting out of a phone mock-up (train leaving the screen) — the pop-out idea.
+- Contact bar along the bottom (phone + website) → our bottom bar (website + CTA; no phone number unless the owner provides one).
+
+## Adopted so far
+- pop.py pop-out cards (gold/black, Anton + Great Vibes, phone mock-up, bottom bar) — in the weekly rotation Tue/Sat.
