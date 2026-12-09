@@ -19,3 +19,8 @@ Never copy another brand's layout, wording, characters or photos one-to-one: ado
 
 ## Adopted so far
 - pop.py pop-out cards (gold/black, Anton + Great Vibes, phone mock-up, bottom bar) — in the weekly rotation Tue/Sat.
+
+## 2026-12-09 — Beat-cut kinetic typography reel (beat-cut-reference-sheet.png, music: beat-cut-music.m4a)
+- One word per beat (23 cuts in 9.5 s), alternating cream/dark backgrounds with a soft corner glow, blur snap-in.
+- "we don't just ___ / we build …" list structure, one accent word in colour, ends on the brand.
+- Adopted as kinetic.py (our version: black/cream + gold, Manrope Bold, DD words, logo end card). Music reused from the owner's reference file.

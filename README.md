@@ -43,3 +43,7 @@ Motion: word-by-word headline reveal, karaoke captions synced to the voice, prog
 2. The `stock-photos` GitHub Action downloads a new portrait photo for each slug into `photos/<slug>.jpg` (+ credit in `.txt`, used IDs in `used.txt` so photos never repeat). Takes ~1 min; then `git pull`.
 3. Use it as `photo="photos/<slug>.jpg"` in a card or reel scene.
 Needs the repo secret `UNSPLASH_ACCESS_KEY` (the Access Key from unsplash.com/developers). Unsplash photos are free for commercial use; put the credit line from photos/<slug>.txt in the caption ("📷 Name on Unsplash").
+
+## Beat-cut kinetic reels — `kinetic.py`
+One word per music beat, cream/black flashes, gold accent words, logo end card (concept from the owner's 9 Dec reference, `references/2026-12-09-beat-cut-reference-sheet.png`).
+`python3 kinetic.py kinetic_example.json media/<date>-<slug>.mp4` (~10 s render). Spec: `music`, `cuts` (beat times), `beats: [{word, top?, bg: cream|dark, gold?, logo?}]`. Swap the words; keep `cuts` when reusing the same track.
