@@ -28,3 +28,7 @@ Never copy another brand's layout, wording, characters or photos one-to-one: ado
   → v2: Outfit Bold (fonts/outfit-*.woff2, OFL), 250 px, tight tracking, small top word tucked above-left; script opens by calling out ICPs
   (builders? clinics? coaching? D2C brands?) then maps each to its outcome (site visits / patients / admissions / orders).
   ICP list is assumed from past posts (real estate, clinics) — not yet confirmed by the owner.
+- 9 Dec feedback on v2: "don't" alignment and sizes wrong. v3 fixes: curly ’, top word left-aligned to the big word with a 0.17em gap,
+  two-line group centred; ONE type size (210 px Outfit Bold) for every beat, gold = colour only (no upsizing); script words chosen to fit
+  that size (D2C?, students). Lesson: review every beat at FULL size before sending (small contact sheets hid the misalignment);
+  pick words that fit the fixed size instead of auto-shrinking; don't offset centring for trailing punctuation (looks off-centre).

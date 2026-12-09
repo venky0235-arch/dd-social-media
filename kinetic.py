@@ -13,11 +13,21 @@ FONT = brand.__file__.rsplit("/", 1)[0] + "/fonts/outfit-latin-700-normal.woff2"
 font = lambda size: ImageFont.truetype(FONT, size)
 
 
-def tracked(d, xy, text, f, fill, track=-0.04):
+SIZE = 210
+
+
+def tw(f, text, track=-0.04):
+    text = text.replace(" ", "\u2004")
+    return f.getlength(text) + track * f.size * (len(text) - 1)
+
+
+def tracked(d, xy, text, f, fill, track=-0.04, measure=False):
     """Draw centred text with tight letter-spacing (keeps kerning via prefix widths)."""
     t = track * f.size
     text = text.replace(" ", "\u2004")  # wider word gap to offset the tight tracking
     w = f.getlength(text) + t * (len(text) - 1)
+    if measure:  # left edge only
+        return xy[0] - w / 2
     for i, ch in enumerate(text):
         d.text((xy[0] - w / 2 + f.getlength(text[:i]) + t * i, xy[1]), ch, font=f, fill=fill, anchor="ls")
     return w
@@ -41,15 +51,24 @@ def card(b):
         lg = lg.resize((800, int(800 * lg.height / lg.width)))
         img.paste(lg, ((W - lg.width) // 2, (H - lg.height) // 2), lg)
         return img
-    big = font(300 if b.get("gold") else 250)
-    while big.getlength(b["word"]) * 0.96 > W - 260:  # shrink long words to fit
-        big = font(big.size - 10)
-    base = H / 2 + big.size * 0.36  # baseline so the x-height sits on centre
-    w = tracked(d, (W / 2, base), b["word"], big, brand.GOLD if b.get("gold") else fg)
-    if b.get("top"):  # small word tucked over the left of the big one, like the reference
+    word = b["word"].replace("'", "\u2019")  # curly apostrophe
+    big = font(SIZE)  # one size for every beat, like the reference; shrink only if it won't fit
+    while tw(big, word) > W - 130:
+        big = font(big.size - 6)
+    fill = brand.GOLD if b.get("gold") else fg
+    cx = W / 2
+    asc = -big.getbbox("dhkl", anchor="ls")[1]
+    xh = -big.getbbox("x", anchor="ls")[1]
+    if b.get("top"):
         top = font(int(big.size * 0.42))
-        tw = top.getlength(b["top"])
-        tracked(d, (W / 2 - w / 2 + tw / 2 + big.size * 0.06, base - big.size * 0.78), b["top"], top, fg)
+        gap = big.size * 0.17
+        t_asc = -top.getbbox("dhkl", anchor="ls")[1]
+        base = H / 2 + (asc + gap + t_asc) / 2  # centre the two-line group
+        left = tracked(d, (cx, base), word, big, fill, measure=True)
+        tracked(d, (left + tw(top, b["top"]) / 2, base - asc - gap), b["top"], top, fg)
+    else:
+        base = H / 2 + xh / 2  # x-height centred
+    tracked(d, (cx, base), word, big, fill)
     return img
 
 
