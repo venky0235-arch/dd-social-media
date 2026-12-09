@@ -32,3 +32,7 @@ Never copy another brand's layout, wording, characters or photos one-to-one: ado
   two-line group centred; ONE type size (210 px Outfit Bold) for every beat, gold = colour only (no upsizing); script words chosen to fit
   that size (D2C?, students). Lesson: review every beat at FULL size before sending (small contact sheets hid the misalignment);
   pick words that fit the fixed size instead of auto-shrinking; don't offset centring for trailing punctuation (looks off-centre).
+- 10 Dec 2026: v3 scheduled via Buffer (owner approved): LinkedIn 17:50, IG Reel 18:55, FB Reel 19:05 IST
+  (post ids 6b19a0d4061574e6b2e05b2d, 6b19a0e1a251511eabc0d130, 6b19a0e5061574e6b2e05d94). GBP skipped (video = gallery only).
+  Workflow note: Buffer upload_asset needs extra connector permission; attaching the video by dd-media URL in create_post works,
+  but the file must be on `main` first (dd-media worker serves raw GitHub main).
