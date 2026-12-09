@@ -23,4 +23,8 @@ Never copy another brand's layout, wording, characters or photos one-to-one: ado
 ## 2026-12-09 — Beat-cut kinetic typography reel (beat-cut-reference-sheet.png, music: beat-cut-music.m4a)
 - One word per beat (23 cuts in 9.5 s), alternating cream/dark backgrounds with a soft corner glow, blur snap-in.
 - "we don't just ___ / we build …" list structure, one accent word in colour, ends on the brand.
-- Adopted as kinetic.py (our version: black/cream + gold, Manrope Bold, DD words, logo end card). Music reused from the owner's reference file.
+- Adopted as kinetic.py (our version: black/cream + gold, Outfit Bold, ICP-first words, logo end card). Music reused from the owner's reference file.
+- 9 Dec owner feedback on v1: flow + music sync good; text format wrong (too light/small) and words must speak to our ICPs.
+  → v2: Outfit Bold (fonts/outfit-*.woff2, OFL), 250 px, tight tracking, small top word tucked above-left; script opens by calling out ICPs
+  (builders? clinics? coaching? D2C brands?) then maps each to its outcome (site visits / patients / admissions / orders).
+  ICP list is assumed from past posts (real estate, clinics) — not yet confirmed by the owner.

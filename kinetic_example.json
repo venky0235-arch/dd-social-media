@@ -27,22 +27,48 @@
  ],
  "beats": [
   {
+   "word": "builders?",
+   "bg": "cream"
+  },
+  {
+   "word": "clinics?",
+   "bg": "dark"
+  },
+  {
+   "word": "coaching?",
+   "bg": "cream"
+  },
+  {
+   "word": "D2C brands?",
+   "bg": "dark"
+  },
+  {
+   "word": "tired of",
+   "bg": "cream"
+  },
+  {
+   "word": "fake leads?",
+   "bg": "dark",
+   "top": "tired of",
+   "gold": 1
+  },
+  {
    "word": "we",
    "bg": "cream"
   },
   {
-   "top": "we",
    "word": "don't",
-   "bg": "dark"
+   "bg": "dark",
+   "top": "we"
   },
   {
    "word": "just",
    "bg": "cream"
   },
   {
-   "top": "just",
    "word": "run ads",
    "bg": "dark",
+   "top": "just",
    "gold": 1
   },
   {
@@ -50,73 +76,50 @@
    "bg": "cream"
   },
   {
-   "word": "build",
+   "word": "bring",
    "bg": "dark"
   },
   {
-   "word": "leads",
+   "word": "site visits",
    "bg": "cream"
   },
   {
-   "word": "brands",
+   "word": "patients",
    "bg": "dark"
   },
   {
-   "word": "trust",
+   "word": "admissions",
    "bg": "cream"
   },
   {
-   "word": "reach",
+   "word": "orders",
    "bg": "dark"
   },
   {
-   "word": "growth",
+   "word": "qualified",
    "bg": "cream"
   },
   {
-   "word": "strategy",
-   "bg": "dark"
+   "word": "leads,",
+   "bg": "dark",
+   "gold": 1
   },
   {
-   "word": "speed",
+   "word": "tracked",
    "bg": "cream"
   },
   {
-   "word": "precision",
+   "word": "to",
    "bg": "dark"
   },
   {
-   "word": "sales",
-   "bg": "cream"
-  },
-  {
-   "word": "clarity",
-   "bg": "dark"
-  },
-  {
-   "word": "dignity",
+   "word": "revenue.",
    "bg": "cream",
    "gold": 1
   },
   {
-   "word": "results",
-   "bg": "dark"
-  },
-  {
-   "word": "ROI",
-   "bg": "cream"
-  },
-  {
-   "word": "sca.",
-   "bg": "dark"
-  },
-  {
-   "word": "scale.",
-   "bg": "cream"
-  },
-  {
    "word": "digitaldignity.in",
-   "bg": "cream"
+   "bg": "dark"
   },
   {
    "logo": "logo.png",

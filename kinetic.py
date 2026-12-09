@@ -9,7 +9,18 @@ import brand
 
 W, H, FPS = 1080, 1920, 30
 CREAM, INK = (243, 238, 227), (17, 17, 17)
-font = lambda size: ImageFont.truetype(brand.__file__.rsplit("/", 1)[0] + "/fonts/manrope-latin-700-normal.woff2", size)
+FONT = brand.__file__.rsplit("/", 1)[0] + "/fonts/outfit-latin-700-normal.woff2"
+font = lambda size: ImageFont.truetype(FONT, size)
+
+
+def tracked(d, xy, text, f, fill, track=-0.04):
+    """Draw centred text with tight letter-spacing (keeps kerning via prefix widths)."""
+    t = track * f.size
+    text = text.replace(" ", "\u2004")  # wider word gap to offset the tight tracking
+    w = f.getlength(text) + t * (len(text) - 1)
+    for i, ch in enumerate(text):
+        d.text((xy[0] - w / 2 + f.getlength(text[:i]) + t * i, xy[1]), ch, font=f, fill=fill, anchor="ls")
+    return w
 
 
 def bg(kind):
@@ -30,15 +41,15 @@ def card(b):
         lg = lg.resize((800, int(800 * lg.height / lg.width)))
         img.paste(lg, ((W - lg.width) // 2, (H - lg.height) // 2), lg)
         return img
-    big = font(290 if b.get("gold") else 200)
-    word_fill = brand.GOLD if b.get("gold") else fg
-    bw = d.textlength(b["word"], font=big)
-    while bw > W - 120:  # shrink long words to fit
-        big = font(big.size - 10); bw = d.textlength(b["word"], font=big)
-    d.text((W / 2, H / 2), b["word"], font=big, fill=word_fill, anchor="mm")
-    if b.get("top"):
-        top = font(115)
-        d.text((W / 2, H / 2 - big.size * 0.55), b["top"], font=top, fill=fg, anchor="ms")
+    big = font(300 if b.get("gold") else 250)
+    while big.getlength(b["word"]) * 0.96 > W - 260:  # shrink long words to fit
+        big = font(big.size - 10)
+    base = H / 2 + big.size * 0.36  # baseline so the x-height sits on centre
+    w = tracked(d, (W / 2, base), b["word"], big, brand.GOLD if b.get("gold") else fg)
+    if b.get("top"):  # small word tucked over the left of the big one, like the reference
+        top = font(int(big.size * 0.42))
+        tw = top.getlength(b["top"])
+        tracked(d, (W / 2 - w / 2 + tw / 2 + big.size * 0.06, base - big.size * 0.78), b["top"], top, fg)
     return img
 
 
