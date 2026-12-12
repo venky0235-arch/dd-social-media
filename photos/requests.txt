@@ -13,3 +13,14 @@ test-office | indian business team meeting office
 2026-12-09-re-interior | modern luxury apartment living room interior
 2026-12-08-leads | indian sales team reviewing leads on laptop
 2026-12-08-leads-alt | indian businesswoman phone call office
+2026-12-14-seo-desk | person working on laptop at dark desk
+2026-12-15-phone-person | smiling indian woman holding smartphone plain background
+2026-12-16-auto-night | person checking phone at night home
+2026-12-16-auto-office | empty office at night
+2026-12-16-auto-team | customer support team working office india
+2026-12-16-auto-call | businessman phone call morning office
+2026-12-17-clinic | clinic reception india
+2026-12-18-edu-campus | indian college students campus
+2026-12-18-edu-laptop | student studying on laptop india
+2026-12-18-edu-counsel | counsellor talking with student and parent
+2026-12-18-edu-class | classroom students india
