@@ -29,3 +29,8 @@ test-office | indian business team meeting office
 2026-12-16-auto-call-b | indian businessman phone call office window
 2026-12-16-auto-office-b | modern office at night empty desks city lights
 2026-12-17-clinic-c | modern hospital reception waiting area
+2026-12-14-seo-man | confident indian man portrait plain studio background
+2026-12-16-auto-woman | indian woman looking at phone studio background
+2026-12-17-doctor | indian doctor smiling portrait plain background
+2026-12-18-student | indian student portrait backpack plain background
+2026-12-18-parent | indian mother and teenage son portrait plain background
