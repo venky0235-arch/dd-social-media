@@ -24,3 +24,7 @@ test-office | indian business team meeting office
 2026-12-18-edu-laptop | student studying on laptop india
 2026-12-18-edu-counsel | counsellor talking with student and parent
 2026-12-18-edu-class | classroom students india
+2026-12-17-clinic-b | doctor clinic reception desk india
+2026-12-18-edu-campus-b | indian students walking college campus
+2026-12-16-auto-call-b | indian businessman phone call office window
+2026-12-16-auto-office-b | modern office at night empty desks city lights
