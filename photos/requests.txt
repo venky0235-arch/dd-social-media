@@ -47,3 +47,9 @@ test-office | indian business team meeting office
 2026-12-25-acp-home | indian man smiling working laptop home office
 2026-12-26-consult-woman | confident indian businesswoman portrait plain background
 2026-12-26-consult-man | indian entrepreneur portrait smiling plain wall
+2026-12-23-d2c-pack-b | small business owner packing product boxes
+2026-12-23-d2c-shop-b | woman using smartphone at home sofa
+2026-12-24-reports | businessman reading documents office desk
+2026-12-25-acp-notes | woman writing in notebook at desk
+2026-12-25-acp-desk | notebook and laptop on wooden desk
+2026-12-26-consult-woman-b | indian businesswoman portrait smiling
