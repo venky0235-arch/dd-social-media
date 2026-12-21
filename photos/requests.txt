@@ -34,3 +34,16 @@ test-office | indian business team meeting office
 2026-12-17-doctor | indian doctor smiling portrait plain background
 2026-12-18-student | indian student portrait backpack plain background
 2026-12-18-parent | indian mother and teenage son portrait plain background
+2026-12-22-review-woman | indian woman shop owner smiling holding phone plain background
+2026-12-22-review-man | indian cafe owner portrait smiling apron plain background
+2026-12-23-d2c-pack | indian woman packing orders small business home
+2026-12-23-d2c-shop | indian woman shopping online on phone sofa
+2026-12-23-d2c-parcel | cardboard parcel boxes ready for delivery
+2026-12-23-d2c-laptop | indian entrepreneur checking orders on laptop
+2026-12-24-cheap-lead | indian businessman reviewing reports at desk warm light
+2026-12-25-acp-cafe | indian woman entrepreneur planning notebook cafe
+2026-12-25-acp-board | team planning on whiteboard sticky notes
+2026-12-25-acp-coffee | laptop and coffee on wooden desk morning light
+2026-12-25-acp-home | indian man smiling working laptop home office
+2026-12-26-consult-woman | confident indian businesswoman portrait plain background
+2026-12-26-consult-man | indian entrepreneur portrait smiling plain wall
