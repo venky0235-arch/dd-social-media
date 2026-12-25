@@ -1,6 +1,7 @@
 # Downloads stock photos listed in photos/requests.txt into photos/<slug>.jpg, with credit in photos/<slug>.txt.
 # Line format: "slug | search query" (Unsplash, then Pixabay if Unsplash has no new photo)
 #          or: "slug | search query | pixabay" (Pixabay only).
+#          or: "slug | https://signed-download-url | url | credit line" (e.g. Magnific/Freepik stock; resized to 1440 px wide).
 # Secrets: UNSPLASH_ACCESS_KEY (required), PIXABAY_API_KEY (optional; Pixabay is skipped without it).
 name: stock-photos
 on:
@@ -53,11 +54,19 @@ jobs:
             echo "$pick" | jq -r '"pixabay:\(.id)"' >> photos/used.txt
           }
 
-          while IFS='|' read -r slug query source; do
-            slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs); source=$(echo "${source:-}" | xargs)
+          while IFS='|' read -r slug query source credit; do
+            slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs); source=$(echo "${source:-}" | xargs); credit=$(echo "${credit:-}" | xargs)
             case "$slug" in ''|\#*) continue;; esac
             [ -z "$query" ] || [ -f "photos/$slug.jpg" ] && continue
-            if [ "$source" = pixabay ]; then
+            if [ "$source" = url ]; then
+              # signed links expire; a failed download is reported, not fatal
+              if curl -sfL "$query" -o /tmp/dl.jpg; then
+                python3 -c "import PIL" 2>/dev/null || pip install --quiet pillow < /dev/null
+                python3 -c "from PIL import Image; im=Image.open('/tmp/dl.jpg').convert('RGB'); im.thumbnail((1440,2400)); im.save('photos/$slug.jpg', quality=85)"
+                echo "$credit" > "photos/$slug.txt"; echo "url:$slug" >> photos/used.txt
+                echo "fetched $slug <- url"
+              else echo "download failed (link expired?) for $slug"; fi
+            elif [ "$source" = pixabay ]; then
               pixabay "$slug" "$query" && echo "fetched $slug <- $query (Pixabay)" || echo "no new photo for: $query"
             elif unsplash "$slug" "$query"; then
               echo "fetched $slug <- $query (Unsplash)"

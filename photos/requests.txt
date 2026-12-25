@@ -54,3 +54,6 @@ test-office | indian business team meeting office
 2026-12-25-acp-desk | notebook and laptop on wooden desk
 2026-12-26-consult-woman-b | indian businesswoman portrait smiling
 2026-12-23-d2c-phone | person holding smartphone shopping app close up
+2027-01-04-mag-anxious-man | https://downloadscdn6.magnific.com/23/2149730/2149729606.jpg?filename=front-view-anxious-man-with-laptop.jpg&token=exp=1798226897~hmac=e9174e2320b482f5545d44a160ac7bd6 | url | Image by magnific on Freepik (Magnific): https://www.magnific.com/free-photo/front-view-anxious-man-with-laptop_32407618.htm
+2027-01-04-mag-stressed-laptop | https://downloadscdn6.magnific.com/482257/77/76967.jpg?filename=stressed-person-sits-front-laptop.jpg&token=exp=1798226895~hmac=c32e4382736b1161d4d2bc6988ff9566 | url | Image by DC Studio on Freepik (Magnific): https://www.magnific.com/free-photo/stressed-person-sits-front-laptop_137800739.htm
+2027-01-04-mag-pensive | https://downloadscdn6.magnific.com/1098/19/18135.jpg?filename=pensive-entreprenur.jpg&token=exp=1798226896~hmac=0b2e4c0c80512f7184ac7f34790dab4c | url | Image by pressfoto on Freepik (Magnific): https://www.magnific.com/free-photo/pensive-entreprenur_5633734.htm
