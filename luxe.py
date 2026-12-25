@@ -98,7 +98,44 @@ h1{{font-size:{s.get('size', 84)}px;max-width:860px}}
 <div class="mid"><div class="kick">{fmt(s.get('kicker'))}</div><h1>{fmt(s['headline'])}</h1></div>""")
 
 
-TEMPLATES = {"editorial": t_editorial, "cinematic": t_cinematic, "arch": t_arch}
+def t_dashboard(s):
+    """Generic ad-report mock-up (platform names as plain text, no logos) vs the sales team's count.
+    spec: tabs ['Google Ads','Meta Ads'], left {label, value, note}, right {label, value, note}; numbers are illustrative."""
+    L, R = s["left"], s["right"]
+    tabs = "".join(f'<span class="tab{" on" if i == 0 else ""}">{html.escape(t)}</span>' for i, t in enumerate(s.get("tabs", [])))
+    spark = ('<svg viewBox="0 0 400 110" class="spark"><polyline fill="none" stroke="#D9A441" stroke-width="4" stroke-linejoin="round" '
+             'points="0,96 50,88 100,90 150,70 200,74 250,52 300,46 350,26 400,14"/></svg>')
+    return (f"""<style>
+.c{{background:radial-gradient(80% 55% at 70% 30%,#20180c 0%,#0A0908 65%)}}
+.mid{{flex:1;display:flex;flex-direction:column;padding:30px 0 34px}}
+.board{{flex:1;display:grid;grid-template-columns:1.35fr auto 1fr;align-items:center;gap:26px}}
+.panel{{background:linear-gradient(160deg,rgba(255,255,255,.07),rgba(255,255,255,.02));border:1px solid rgba(243,238,230,.14);
+  border-radius:26px;padding:40px 36px 36px;box-shadow:0 30px 80px rgba(0,0,0,.45)}}
+.tabs{{display:flex;gap:10px;margin-bottom:26px}}
+.tab{{font-size:18px;font-weight:600;padding:9px 16px;border-radius:30px;border:1px solid rgba(243,238,230,.2);color:rgba(243,238,230,.7)}}
+.tab.on{{background:rgba(217,164,65,.16);border-color:{GOLD};color:#F3EEE6}}
+.lab{{font-size:19px;letter-spacing:4px;text-transform:uppercase;color:rgba(243,238,230,.6);font-weight:600}}
+.val{{font-family:Display,serif;font-size:180px;line-height:1;margin:14px 0 4px;font-variant-numeric:lining-nums}}
+.note{{font-size:21px;color:rgba(243,238,230,.6)}}
+.spark{{width:100%;height:86px;margin-top:16px}}
+.ne{{font-family:Display,serif;font-size:110px;color:{GOLD};font-style:italic}}
+.panel.r .val{{background:{GOLD_TEXT};-webkit-background-clip:text;background-clip:text;color:transparent}}
+.ic{{width:58px;height:58px;border-radius:50%;border:1px solid {GOLD};display:grid;place-items:center;margin-bottom:22px}}
+.kick{{font-size:19px;letter-spacing:6px;text-transform:uppercase;color:{GOLD};font-weight:600;margin-bottom:22px}}
+h1{{font-size:{s.get('size', 112)}px}}
+</style>""", f"""<div class="mid">
+<div class="board">
+ <div class="panel"><div class="tabs">{tabs}</div><div class="lab">{html.escape(L['label'])}</div>
+  <div class="val">{html.escape(L['value'])}</div><div class="note">{html.escape(L.get('note', ''))}</div>{spark}</div>
+ <div class="ne">≠</div>
+ <div class="panel r"><div class="ic"><svg width="28" height="28" viewBox="0 0 24 24" fill="none" stroke="#D9A441" stroke-width="2"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg></div>
+  <div class="lab">{html.escape(R['label'])}</div><div class="val">{html.escape(R['value'])}</div><div class="note">{html.escape(R.get('note', ''))}</div></div>
+</div>
+<div><div class="kick">{fmt(s.get('kicker'))}</div><h1>{fmt(s['headline'])}</h1></div>
+</div>""")
+
+
+TEMPLATES = {"editorial": t_editorial, "cinematic": t_cinematic, "arch": t_arch, "dashboard": t_dashboard}
 
 
 def card_html(spec, logo_src, size):
