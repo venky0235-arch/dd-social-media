@@ -1,0 +1,181 @@
+[
+ {
+  "out": "media/2027-01-04-clicks-not-customers.jpg",
+  "template": "funnel",
+  "series": "Performance marketing",
+  "example": true,
+  "kicker": "For businesses running Google & Meta ads",
+  "headline": "Clicks aren't *customers.*",
+  "cta": "Book a free review",
+  "stages": [
+   {
+    "label": "Ad clicks",
+    "value": "2,340"
+   },
+   {
+    "label": "Landing page",
+    "value": "610"
+   },
+   {
+    "label": "Form filled",
+    "value": "42"
+   },
+   {
+    "label": "Real calls",
+    "value": "9"
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-05-cpl-down.jpg",
+  "template": "bars",
+  "series": "Client result",
+  "size": 96,
+  "kicker": "For coaches, mentors & education brands",
+  "headline": "Same budget. *Up to 80%* lower cost per lead.",
+  "cta": "See how",
+  "label": "Cost per lead",
+  "chip": "Same ad budget",
+  "badge": "−80%",
+  "bars": [
+   {
+    "label": "Before",
+    "pct": 100
+   },
+   {
+    "label": "After",
+    "pct": 20,
+    "gold": true
+   }
+  ],
+  "badge_note": "up to · career-mentor client"
+ },
+ {
+  "out": "media/2027-01-06-which-number-is-real.jpg",
+  "template": "dashboard",
+  "series": "Conversion tracking",
+  "kicker": "For businesses running Google & Meta ads",
+  "headline": "Which number is *real?*",
+  "cta": "Book a free review",
+  "tabs": [
+   "Google Ads",
+   "Meta Ads"
+  ],
+  "left": {
+   "label": "Ad dashboard",
+   "value": "48",
+   "note": "conversions (example)"
+  },
+  "right": {
+   "label": "Sales team",
+   "value": "19",
+   "note": "real enquiries"
+  }
+ },
+ {
+  "out": "media/2027-01-08-is-marketing-working.jpg",
+  "template": "checklist",
+  "series": "Marketing check",
+  "kicker": "For owners paying for marketing",
+  "headline": "Is your marketing *working?*",
+  "cta": "Book a free review",
+  "label": "Your monthly check",
+  "rows": [
+   {
+    "label": "Every lead tracked",
+    "ok": true
+   },
+   {
+    "label": "Source of each lead known",
+    "ok": true
+   },
+   {
+    "label": "You own the ad account"
+   },
+   {
+    "label": "Leads marked real or junk"
+   },
+   {
+    "label": "Landing page improved"
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-11-enquiries-go-cold.jpg",
+  "template": "timeline",
+  "series": "Real estate",
+  "kicker": "For real estate developers & brokers",
+  "headline": "Enquiries go cold *in an hour.*",
+  "cta": "Fix your follow-up",
+  "points": [
+   {
+    "t": "0 min",
+    "label": "Enquiry"
+   },
+   {
+    "t": "5 min",
+    "label": "Call now"
+   },
+   {
+    "t": "1 hr",
+    "label": "Cooling"
+   },
+   {
+    "t": "1 day",
+    "label": "Gone"
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-12-one-ad.jpg",
+  "template": "tiles",
+  "series": "D2C & ecommerce",
+  "kicker": "For D2C & ecommerce brands",
+  "headline": "One ad can't carry *your brand.*",
+  "cta": "Try the Ad Channel Planner",
+  "left": {
+   "label": "One ad",
+   "note": "results falling"
+  },
+  "tiles": [
+   {
+    "icon": "star",
+    "label": "Reviews"
+   },
+   {
+    "icon": "tag",
+    "label": "Offer"
+   },
+   {
+    "icon": "play",
+    "label": "Demo"
+   },
+   {
+    "icon": "heart",
+    "label": "Story"
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-15-ninety-days.jpg",
+  "template": "roadmap",
+  "series": "Performance marketing",
+  "kicker": "For owners starting paid ads",
+  "headline": "Real results take *90 days.*",
+  "cta": "Book a free review",
+  "phases": [
+   {
+    "days": "1–30",
+    "label": "Set up & track"
+   },
+   {
+    "days": "31–60",
+    "label": "Test"
+   },
+   {
+    "days": "61–90",
+    "label": "Scale"
+   }
+  ]
+ }
+]

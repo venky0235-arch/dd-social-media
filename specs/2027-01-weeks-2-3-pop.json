@@ -1,0 +1,257 @@
+[
+ {
+  "out": "media/2027-01-04-clicks-not-customers.jpg",
+  "bg": "black",
+  "script": "Clicks aren’t",
+  "headline": "*CUSTOMERS*",
+  "size": 150,
+  "photo": "photos/2026-12-16-auto-team.jpg",
+  "zoom": 1.5,
+  "dy": -150,
+  "dx": 40,
+  "pop_y": 0.42,
+  "tagline": "For businesses running Google & Meta ads",
+  "cta": "Book a free review",
+  "chips": [
+   {
+    "x": 40,
+    "y": 520,
+    "label": "Ad clicks",
+    "value": "2,340",
+    "icon": "chart",
+    "tone": "gold",
+    "rot": -4
+   },
+   {
+    "x": 690,
+    "y": 860,
+    "label": "Real calls",
+    "value": "9",
+    "icon": "phone",
+    "tone": "down",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-05-cpl-down.jpg",
+  "bg": "gold",
+  "script": "Same budget.",
+  "headline": "UP TO 80% LOWER\n*COST PER LEAD*",
+  "size": 104,
+  "photo": "photos/2026-12-08-leads.jpg",
+  "zoom": 1.75,
+  "dy": -470,
+  "dx": 60,
+  "pop_y": 0.42,
+  "tagline": "Real result for a career-mentor client",
+  "cta": "Book a free review",
+  "chips": [
+   {
+    "x": 40,
+    "y": 600,
+    "label": "Cost per lead",
+    "value": "UP TO −80%",
+    "icon": "chart",
+    "tone": "ok",
+    "rot": -3
+   },
+   {
+    "x": 700,
+    "y": 900,
+    "label": "Ad budget",
+    "value": "SAME",
+    "icon": "target",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-06-which-number-is-real.jpg",
+  "bg": "black",
+  "script": "Which number is",
+  "headline": "*REAL?*",
+  "size": 160,
+  "photo": "photos/2026-12-08-leads-alt.jpg",
+  "zoom": 1.5,
+  "dy": -130,
+  "dx": 10,
+  "pop_y": 0.4,
+  "tagline": "For businesses running Google & Meta ads",
+  "cta": "Book a free review",
+  "chips": [
+   {
+    "x": 30,
+    "y": 560,
+    "label": "Google & Meta Ads",
+    "value": "48 CONVERSIONS",
+    "icon": "chart",
+    "tone": "gold",
+    "rot": -4
+   },
+   {
+    "x": 640,
+    "y": 880,
+    "label": "Sales team",
+    "value": "19 REAL LEADS",
+    "icon": "phone",
+    "tone": "down",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-08-is-marketing-working.jpg",
+  "bg": "gold",
+  "script": "Is your marketing",
+  "headline": "*WORKING?*",
+  "size": 160,
+  "photo": "photos/2026-12-23-d2c-laptop.jpg",
+  "zoom": 1.4,
+  "dy": -110,
+  "dx": 0,
+  "pop_y": 0.4,
+  "tagline": "For owners paying for marketing every month",
+  "cta": "Book a free 30-min review",
+  "chips": [
+   {
+    "x": 30,
+    "y": 560,
+    "label": "Leads tracked",
+    "value": "YES",
+    "icon": "check",
+    "tone": "ok",
+    "rot": -4
+   },
+   {
+    "x": 40,
+    "y": 800,
+    "label": "Lead source known",
+    "value": "NOT SURE",
+    "icon": "search",
+    "tone": "down",
+    "rot": 2
+   },
+   {
+    "x": 700,
+    "y": 950,
+    "label": "Ad account owner",
+    "value": "?",
+    "icon": "users",
+    "tone": "down",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-11-enquiries-go-cold.jpg",
+  "bg": "black",
+  "script": "Enquiries go cold",
+  "headline": "*IN AN HOUR*",
+  "size": 140,
+  "photo": "photos/2026-12-09-re-phone.jpg",
+  "zoom": 1.45,
+  "dy": -120,
+  "dx": -10,
+  "pop_y": 0.38,
+  "tagline": "For real estate developers & brokers",
+  "cta": "Fix your follow-up",
+  "chips": [
+   {
+    "x": 30,
+    "y": 560,
+    "label": "New site-visit enquiry",
+    "value": "10:04 AM",
+    "icon": "calendar",
+    "tone": "gold",
+    "rot": -4
+   },
+   {
+    "x": 660,
+    "y": 900,
+    "label": "Called back",
+    "value": "11:10 · COLD",
+    "icon": "phone",
+    "tone": "cold",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-12-one-ad.jpg",
+  "bg": "gold",
+  "script": "One ad can’t carry",
+  "headline": "*YOUR BRAND*",
+  "size": 140,
+  "photo": "photos/2026-12-23-d2c-pack.jpg",
+  "zoom": 1.45,
+  "dy": -110,
+  "dx": 0,
+  "pop_y": 0.36,
+  "tagline": "For D2C & ecommerce brands",
+  "cta": "Try the free Ad Channel Planner",
+  "chips": [
+   {
+    "x": 30,
+    "y": 560,
+    "label": "Same ad for 8 weeks",
+    "value": "ROAS ↓",
+    "icon": "megaphone",
+    "tone": "down",
+    "rot": -4
+   },
+   {
+    "x": 650,
+    "y": 860,
+    "label": "Test new angles",
+    "value": "REVIEWS · OFFERS",
+    "icon": "spark",
+    "tone": "ok",
+    "rot": 3
+   }
+  ]
+ },
+ {
+  "out": "media/2027-01-15-ninety-days.jpg",
+  "bg": "black",
+  "script": "Real results take",
+  "headline": "*90 DAYS*",
+  "size": 160,
+  "photo": "photos/2026-12-10-meta.jpg",
+  "zoom": 1.4,
+  "dy": -110,
+  "dx": 20,
+  "pop_y": 0.4,
+  "tagline": "For owners starting paid ads",
+  "cta": "Book a free review",
+  "chips": [
+   {
+    "x": 30,
+    "y": 540,
+    "label": "Day 1–30",
+    "value": "SET UP",
+    "icon": "target",
+    "tone": "gold",
+    "rot": -4
+   },
+   {
+    "x": 40,
+    "y": 780,
+    "label": "Day 31–60",
+    "value": "TEST",
+    "icon": "funnel",
+    "tone": "gold",
+    "rot": 2
+   },
+   {
+    "x": 700,
+    "y": 960,
+    "label": "Day 61–90",
+    "value": "SCALE",
+    "icon": "chart",
+    "tone": "ok",
+    "rot": 3
+   }
+  ]
+ }
+]

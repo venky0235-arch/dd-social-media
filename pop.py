@@ -6,6 +6,8 @@ spec: bg ("gold" | "black"), script (accent words, e.g. "Keep your"), headline (
 *word* = contrast colour), tagline, photo (photos/<slug>.jpg), zoom (photo width / screen width, default 1.25), pop_y (how far down the screen the cut-out
 layer reaches, 0-1, default .5),
 dx, dy (photo offset in px inside the screen; negative dy lifts the subject so it pops out the top), cta.
+chips (optional): floating UI cards that tell the story by graphics, each {x, y, label, value, icon (design.ICONS name),
+tone: gold|cold|down|ok (value colour), rot (deg)}; numbers in chips are illustrative unless they are a real result.
 """
 import base64, html, io, os, re
 from functools import lru_cache
@@ -76,20 +78,38 @@ h1{{font-family:Anton,sans-serif;font-weight:400;font-size:{spec.get('size', 128
 .screen{{position:absolute;left:{sx}px;top:{sy}px;width:{sw}px;height:{sh}px;border-radius:44px;overflow:hidden;background:#222}}
 .screen img{{{img_css.replace(f'left:{left:.0f}px;top:{top:.0f}px', f'left:{left - sx:.0f}px;top:{top - sy:.0f}px')}}}
 .notch{{position:absolute;left:{px + pw / 2 - 60:.0f}px;top:{py + 26}px;width:120px;height:32px;border-radius:20px;background:#0d0d0f;z-index:3}}
-.cut{{{img_css};z-index:4;clip-path:inset(0 0 {H - (sy + sh * spec.get("pop_y", .5)):.0f}px 0);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}}
+.cut{{{img_css};z-index:4;clip-path:inset(0 {max(0, left + dw - (sx + sw + spec.get("side", 40))):.0f}px {top + dh - (sy + sh * spec.get("pop_y", .5)):.0f}px {max(0, sx - spec.get("side", 40) - left):.0f}px);filter:drop-shadow(0 14px 18px rgba(0,0,0,.35))}}
 .tag{{position:absolute;left:100px;right:100px;top:{py + ph + 34}px;text-align:center;font-size:29px;line-height:1.38;font-weight:700;color:{ink}}}
 .bar{{position:absolute;left:0;right:0;bottom:0;height:78px;background:{'#0d0c0a' if gold else '#E5AB33'};display:flex;
   align-items:center;justify-content:center;gap:40px;font-size:24px;font-weight:700;letter-spacing:2px;color:{'#E5AB33' if gold else '#0d0c0a'}}}
 .bar span{{display:flex;align-items:center;gap:12px}}
+.chipx{{position:absolute;z-index:6;display:flex;align-items:center;gap:18px;padding:20px 26px 20px 20px;border-radius:22px;
+  background:{'rgba(255,255,255,.94)' if gold else 'rgba(28,24,18,.92)'};border:1px solid {'rgba(0,0,0,.06)' if gold else 'rgba(229,171,51,.45)'};
+  box-shadow:0 18px 40px rgba(0,0,0,.32);white-space:nowrap}}
+.chipx .ci{{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:{'#121212' if gold else 'rgba(229,171,51,.16)'};color:#E5AB33}}
+.chipx .cl{{font-size:17px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:{'#6b6253' if gold else 'rgba(243,238,230,.62)'}}}
+.chipx .cv{{font-family:Anton,sans-serif;font-size:44px;line-height:1.05;color:{'#121212' if gold else '#F3EEE6'};letter-spacing:.5px}}
+.chipx .cv.gold{{color:#C98B1E}} .chipx .cv.cold{{color:#5B7299}} .chipx .cv.down{{color:#C0392B}} .chipx .cv.ok{{color:#2E8B57}}
 </style></head><body><div class="c"><div class="tex"></div>
 <div class="logo"><img src="{design.logo_uri(logo_src)}"></div>
 <div class="hd"><div class="script">{html.escape(spec.get('script', ''))}</div><h1>{fmt(spec['headline'], accent)}</h1></div>
 <div class="shadow"></div><div class="phone"></div><div class="screen"><img src="{photo_uri}"></div><div class="notch"></div>
 <img class="cut" src="{cut_uri(spec['photo'])}">
+{chips_html(spec)}
 <div class="tag">{fmt(spec.get('tagline'), accent if not gold else '#121212')}</div>
 <div class="bar"><span>{design.icon('arrow', 26, 2.6)} {html.escape(spec.get('cta', 'Book a free growth consultation'))}</span>
 <span>{design.icon('search', 24, 2.4)} digitaldignity.in</span></div>
 </div></body></html>"""
+
+
+def chips_html(spec):
+    out = []
+    for c in spec.get("chips", []):
+        ic = design.icon(c["icon"], 32, 2.4) if c.get("icon") else ""
+        out.append(f'<div class="chipx" style="left:{c["x"]}px;top:{c["y"]}px;transform:rotate({c.get("rot", 0)}deg)">'
+                   f'{"<div class=ci>" + ic + "</div>" if ic else ""}<div><div class="cl">{html.escape(c.get("label", ""))}</div>'
+                   f'<div class="cv {c.get("tone", "")}">{html.escape(c.get("value", ""))}</div></div></div>')
+    return "".join(out)
 
 
 def card(spec, out, logo_src=os.path.join(design.HERE, "logo.png")):
