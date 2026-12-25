@@ -1,0 +1,16 @@
+{"logo":"logo.png","series":"Performance marketing","scenes":[
+ {"audio":"voice/2027-01-reel1-line0.wav","kicker":"₹2,00,000 on ads","headline":"And your phone *didn't ring once?*","icon":"phone",
+  "say":"You spent two lakh rupees on ads, and your phone didn't ring once?","cap":"You spent ₹2 lakh on ads… and your phone didn't ring once?"},
+ {"audio":"voice/2027-01-reel1-line1.wav","kicker":"The real problem","headline":"It's what happens *after the click.*","icon":"funnel",
+  "say":"The problem isn't your ads. It's what happens after someone clicks."},
+ {"audio":"voice/2027-01-reel1-line2.wav","kicker":"Quick check","headline":"Check *3 things.*","icon":"check","say":"Check three things."},
+ {"audio":"voice/2027-01-reel1-line3.wav","kicker":"1 · Where the click lands","headline":"Homepage or *landing page?*","icon":"page",
+  "say":"One. Does the click land on your homepage, or on a proper landing page?"},
+ {"audio":"voice/2027-01-reel1-line4.wav","kicker":"2 · Your enquiry form","headline":"10 questions or *just 3?*","icon":"search",
+  "say":"Two. Does your form ask ten questions, or just three?"},
+ {"audio":"voice/2027-01-reel1-line5.wav","kicker":"3 · Follow-up speed","headline":"Call back in *5 minutes?*","icon":"clock",
+  "say":"Three. Does someone call the lead back within five minutes?"},
+ {"audio":"voice/2027-01-reel1-line6.wav","kicker":"If any answer is no","headline":"You're buying clicks, *not leads.*","icon":"x",
+  "say":"If any answer is no, you're not buying leads. You're buying clicks."},
+ {"audio":"voice/2027-01-reel1-line7.wav","kicker":"Free ad setup check","headline":"Comment *AUDIT*","button":"Comment AUDIT 👇",
+  "say":"Comment AUDIT and I'll check your ad setup for free."}]}

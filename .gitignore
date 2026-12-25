@@ -1,3 +1,6 @@
 __pycache__/
 *_parts/
 photos/*-cut.png
+
+# owner voice recordings stay private (public repo)
+voice/

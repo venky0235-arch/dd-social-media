@@ -176,6 +176,14 @@ def voice(kokoro, text, v, path):
     return len(audio) / sr, speech
 
 
+def recorded(src, path):
+    """Use a recorded voice clip as-is (it already has its lead-in and tail)."""
+    audio, sr = sf.read(src)
+    sf.write(path, audio, sr)
+    dur = len(audio) / sr
+    return dur, max(dur - .3, .5)
+
+
 def capture(page, html_str, dur, wav, out):
     page.set_content(html_str)
     page.evaluate("document.fonts.ready.then(()=>1)")
@@ -195,15 +203,19 @@ def capture(page, html_str, dur, wav, out):
 
 
 def main(spec_path, out):
-    from kokoro_onnx import Kokoro
     from playwright.sync_api import sync_playwright
     spec = json.load(open(spec_path))
     logo_src = spec.get("logo", os.path.join(design.HERE, "logo.png"))
     outdir = os.path.splitext(out)[0] + "_parts"
     os.makedirs(outdir, exist_ok=True)
-    kokoro = Kokoro(f"{WORK}/kokoro.onnx", f"{WORK}/voices.bin")
     scenes = spec["scenes"]
-    audio = [voice(kokoro, sc["say"], spec.get("voice", "am_michael"), f"{outdir}/a{i}.wav")
+    # a scene's "audio" is a recorded human voice clip; only scenes without one use Kokoro
+    kokoro = None
+    if any("audio" not in sc for sc in scenes):
+        from kokoro_onnx import Kokoro
+        kokoro = Kokoro(f"{WORK}/kokoro.onnx", f"{WORK}/voices.bin")
+    audio = [recorded(sc["audio"], f"{outdir}/a{i}.wav") if "audio" in sc
+             else voice(kokoro, sc["say"], spec.get("voice", "am_michael"), f"{outdir}/a{i}.wav")
              for i, sc in enumerate(scenes)]
     total, t0, files = sum(d for d, _ in audio), 0.0, []
     with sync_playwright() as pw:
