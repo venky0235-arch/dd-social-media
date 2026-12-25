@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "Meta ads",
+ "scenes": [
+  {
+   "audio": "voice/2026-12-31-reel-before-you-boost-line0.wav",
+   "say": "Before you boost that post on Instagram… stop. Ask yourself three questions.",
+   "photo": "photos/2026-12-15-phone-person.jpg",
+   "kicker": "Before you boost",
+   "headline": "Stop. Ask *3 questions.*"
+  },
+  {
+   "audio": "voice/2026-12-31-reel-before-you-boost-line1.wav",
+   "say": "One. What do I want people to do? Call, message, or buy?",
+   "photo": "photos/2026-12-16-auto-call-b.jpg",
+   "kicker": "Question 1",
+   "headline": "What should they *do?*"
+  },
+  {
+   "audio": "voice/2026-12-31-reel-before-you-boost-line2.wav",
+   "say": "Two. Who exactly should see this? Not everyone in your city.",
+   "photo": "photos/2026-12-15-phone-person.jpg",
+   "kicker": "Question 2",
+   "headline": "Who should *see it?*"
+  },
+  {
+   "audio": "voice/2026-12-31-reel-before-you-boost-line3.wav",
+   "say": "Three. How will I know it worked? Likes don't pay your bills.",
+   "photo": "photos/2026-12-23-d2c-phone.jpg",
+   "kicker": "Question 3",
+   "headline": "How will you *know?*"
+  },
+  {
+   "audio": "voice/2026-12-31-reel-before-you-boost-line4.wav",
+   "say": "Save this for your next boost. And comment BOOST if you want us to check your ad.",
+   "kicker": "Save this",
+   "headline": "Comment *BOOST*",
+   "button": "Comment BOOST 👇"
+  }
+ ],
+ "style": "cinematic"
+}

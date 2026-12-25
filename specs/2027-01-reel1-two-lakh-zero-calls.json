@@ -1,16 +1,93 @@
-{"logo":"logo.png","series":"Performance marketing","scenes":[
- {"audio":"voice/reel1-clone-line0.wav","kicker":"Paid ads","headline":"₹2 lakh spent. *Zero calls?*","visual":{"type":"spend"},
-  "say":"You spent two lakh rupees on ads… and your phone didn't ring once?","cap":"You spent ₹2 lakh on ads… and your phone didn't ring once?"},
- {"audio":"voice/reel1-clone-line1.wav","kicker":"The real problem","headline":"It's what happens *after the click.*","visual":{"type":"versus","left":["Clicks","2,340"],"right":["Calls","0"]},
-  "say":"The problem isn't your ads. It's what happens after someone clicks."},
- {"audio":"voice/reel1-clone-line2.wav","kicker":"Quick check","headline":"Check *3 things.*","icon":"check","say":"So, check three things."},
- {"audio":"voice/reel1-clone-line3.wav","kicker":"1 · Where the click lands","headline":"Homepage or *landing page?*","visual":{"type":"compare"},
-  "say":"One. Does the click land on your homepage… or on a proper landing page?"},
- {"audio":"voice/reel1-clone-line4.wav","kicker":"2 · Your enquiry form","headline":"10 questions or *just 3?*","visual":{"type":"form"},
-  "say":"Two. Does your form ask ten questions… or just three?"},
- {"audio":"voice/reel1-clone-line5.wav","kicker":"3 · Follow-up speed","headline":"Call back in *5 minutes?*","visual":{"type":"timer"},
-  "say":"Three. Does someone call the lead back within five minutes?"},
- {"audio":"voice/reel1-clone-line6.wav","kicker":"If any answer is no","headline":"You're buying clicks, *not leads.*","visual":{"type":"versus","left":["Paying for","Clicks"],"right":["Getting","Leads?"]},
-  "say":"If any answer is no, you're not buying leads. You're buying clicks!"},
- {"audio":"voice/reel1-clone-line7.wav","kicker":"Free ad setup check","headline":"Comment *AUDIT*","visual":{"type":"cta"},
-  "say":"Comment AUDIT, and I'll check your ad setup for free."}]}
+{
+ "logo": "logo.png",
+ "series": "Performance marketing",
+ "scenes": [
+  {
+   "audio": "voice/reel1-clone-line0.wav",
+   "kicker": "Paid ads",
+   "headline": "₹2 lakh spent. *Zero calls?*",
+   "visual": {
+    "type": "spend"
+   },
+   "say": "You spent two lakh rupees on ads… and your phone didn't ring once?",
+   "cap": "You spent ₹2 lakh on ads… and your phone didn't ring once?"
+  },
+  {
+   "audio": "voice/reel1-clone-line1.wav",
+   "kicker": "The real problem",
+   "headline": "It's what happens *after the click.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Clicks",
+     "2,340"
+    ],
+    "right": [
+     "Calls",
+     "0"
+    ]
+   },
+   "say": "The problem isn't your ads. It's what happens after someone clicks."
+  },
+  {
+   "audio": "voice/reel1-clone-line2.wav",
+   "kicker": "Quick check",
+   "headline": "Check *3 things.*",
+   "icon": "check",
+   "say": "So, check three things."
+  },
+  {
+   "audio": "voice/reel1-clone-line3.wav",
+   "kicker": "1 · Where the click lands",
+   "headline": "Homepage or *landing page?*",
+   "visual": {
+    "type": "compare"
+   },
+   "say": "One. Does the click land on your homepage… or on a proper landing page?"
+  },
+  {
+   "audio": "voice/reel1-clone-line4.wav",
+   "kicker": "2 · Your enquiry form",
+   "headline": "10 questions or *just 3?*",
+   "visual": {
+    "type": "form"
+   },
+   "say": "Two. Does your form ask ten questions… or just three?"
+  },
+  {
+   "audio": "voice/reel1-clone-line5.wav",
+   "kicker": "3 · Follow-up speed",
+   "headline": "Called back *right away?*",
+   "visual": {
+    "type": "delay"
+   },
+   "say": "Three. Does someone call the lead back right away… or the next morning?"
+  },
+  {
+   "audio": "voice/reel1-clone-line6.wav",
+   "kicker": "If any answer is no",
+   "headline": "You're buying clicks, *not leads.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Paying for",
+     "Clicks"
+    ],
+    "right": [
+     "Getting",
+     "Leads?"
+    ]
+   },
+   "say": "If any answer is no, you're not buying leads. You're buying clicks!"
+  },
+  {
+   "audio": "voice/reel1-clone-line7.wav",
+   "kicker": "Free ad setup check",
+   "headline": "Comment *AUDIT*",
+   "visual": {
+    "type": "cta"
+   },
+   "say": "Comment AUDIT, and I'll check your ad setup for free."
+  }
+ ]
+}

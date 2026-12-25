@@ -1,0 +1,58 @@
+{
+ "logo": "logo.png",
+ "series": "D2C & ecommerce",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-02-reel-ad-fatigue-line0.wav",
+   "say": "Your best ad stopped working… and you didn't change a thing?",
+   "kicker": "D2C brands",
+   "headline": "Your best ad *stopped working?*",
+   "icon": "megaphone"
+  },
+  {
+   "audio": "voice/2027-01-02-reel-ad-fatigue-line1.wav",
+   "say": "That's ad fatigue. The same people saw it too many times.",
+   "kicker": "Ad fatigue",
+   "headline": "Same ad. *Same people.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Week 1",
+     "3x ROAS"
+    ],
+    "right": [
+     "Week 8",
+     "1x ROAS"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-02-reel-ad-fatigue-line2.wav",
+   "say": "Fix it. Test a new angle every week. A customer review. An offer. A quick demo.",
+   "kicker": "The fix",
+   "headline": "New angle *every week.*",
+   "items": [
+    "A customer review",
+    "A clear offer",
+    "A quick demo"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-02-reel-ad-fatigue-line3.wav",
+   "say": "And look after customers you already have. A repeat customer costs far less to win than a new one.",
+   "kicker": "Don't forget",
+   "headline": "Grow *repeat* customers.",
+   "icon": "users"
+  },
+  {
+   "audio": "voice/2027-01-02-reel-ad-fatigue-line4.wav",
+   "say": "Comment FRESH, and we'll suggest three new ad angles for your brand.",
+   "kicker": "Free ad ideas",
+   "headline": "Comment *FRESH*",
+   "visual": {
+    "type": "cta",
+    "word": "FRESH"
+   }
+  }
+ ]
+}

@@ -72,6 +72,17 @@ def timer(v, dur):
 <div style="animation:vin .5s .9s both"><div style="animation:ring .25s 1.2s 8 both">{_phone(170, '#5BBF8A')}</div></div></div>"""
 
 
+def delay(v):
+    """Enquiry time vs call-back time: the gap is the point."""
+    a, b, gap = v.get("enquiry", "10:04 PM"), v.get("called", "9:40 AM"), v.get("gap", "11 hours later")
+    return f"""<div style="{BOX};flex-direction:column;gap:26px">
+<div class="vc" style="padding:30px 44px;display:flex;gap:26px;align-items:center;animation:vin .5s .2s both">{_phone(80, GOLD)}
+<div><div class="vl">New enquiry</div><div class="vn gd" style="font-size:88px">{html.escape(a)}</div></div></div>
+<div class="vl bad" style="font-size:30px;animation:pop .4s 1s both">↓ {html.escape(gap)} ↓</div>
+<div class="vc" style="padding:30px 44px;display:flex;gap:26px;align-items:center;animation:vin .5s 1.4s both">{_phone(80, '#7F95BD')}
+<div><div class="vl">Called back</div><div class="vn" style="font-size:88px;color:#7F95BD">{html.escape(b)}</div></div></div></div>"""
+
+
 def versus(v):
     return f"""<div style="{BOX};gap:40px">
 <div class="vc" style="padding:40px 46px;text-align:center;animation:vin .5s .2s both"><div class="vl">{html.escape(v['left'][0])}</div>
@@ -89,12 +100,12 @@ def cta(v):
 
 def render(v, dur):
     t = v["type"]
-    body = timer(v, dur) if t == "timer" else {"spend": spend, "compare": compare, "form": form, "versus": versus, "cta": cta}[t](v)
+    body = timer(v, dur) if t == "timer" else {"spend": spend, "compare": compare, "form": form, "versus": versus, "cta": cta, "delay": delay}[t](v)
     return CSS + body
 
 
 if __name__ == "__main__":  # self-check: every type renders
     for v in [{"type": "spend"}, {"type": "compare"}, {"type": "form"}, {"type": "timer"},
-              {"type": "versus", "left": ["Clicks", "2,340"], "right": ["Leads", "0"]}, {"type": "cta"}]:
+              {"type": "versus", "left": ["Clicks", "2,340"], "right": ["Leads", "0"]}, {"type": "cta"}, {"type": "delay"}]:
         assert "<div" in render(v, 4.0), v
     print("ok")

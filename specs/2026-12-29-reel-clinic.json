@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "Clinics & hospitals",
+ "scenes": [
+  {
+   "audio": "voice/2026-12-29-reel-clinic-line0.wav",
+   "say": "If we ran your clinic's marketing… here's exactly what we'd fix first.",
+   "photo": "photos/2026-12-17-doctor.jpg",
+   "kicker": "For clinic owners",
+   "headline": "If we ran *your clinic's* marketing…"
+  },
+  {
+   "audio": "voice/2026-12-29-reel-clinic-line1.wav",
+   "say": "Step one. Your Google Business Profile. Fresh photos, correct timings, and a reply to every single review.",
+   "photo": "photos/2026-12-17-clinic-c.jpg",
+   "kicker": "Step 1",
+   "headline": "Fix your *Google profile.*"
+  },
+  {
+   "audio": "voice/2026-12-29-reel-clinic-line2.wav",
+   "say": "Step two. Ads that open a booking page, not your homepage. One tap to call. One tap to WhatsApp.",
+   "photo": "photos/2026-12-15-phone-person.jpg",
+   "kicker": "Step 2",
+   "headline": "Ads that *book visits.*"
+  },
+  {
+   "audio": "voice/2026-12-29-reel-clinic-line3.wav",
+   "say": "Step three. Patients who stopped coming get a friendly reminder, automatically.",
+   "photo": "photos/2026-12-22-review-woman.jpg",
+   "kicker": "Step 3",
+   "headline": "Bring patients *back.*"
+  },
+  {
+   "audio": "voice/2026-12-29-reel-clinic-line4.wav",
+   "say": "Run a clinic or a hospital? Comment CLINIC, and we'll check your setup for free.",
+   "kicker": "Free clinic check",
+   "headline": "Comment *CLINIC*",
+   "button": "Comment CLINIC 👇"
+  }
+ ],
+ "style": "cinematic"
+}

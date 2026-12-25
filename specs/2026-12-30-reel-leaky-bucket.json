@@ -1,0 +1,56 @@
+{
+ "logo": "logo.png",
+ "series": "Performance marketing",
+ "scenes": [
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line0.wav",
+   "say": "Pouring more money into ads… is like filling a bucket full of holes.",
+   "kicker": "Before you raise your budget",
+   "headline": "Your funnel is a *leaky bucket.*",
+   "icon": "funnel"
+  },
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line1.wav",
+   "say": "Hole number one. A slow website. People leave before it even loads.",
+   "kicker": "Hole 1",
+   "headline": "A *slow* website.",
+   "icon": "clock"
+  },
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line2.wav",
+   "say": "Hole number two. No clear offer. They read, they scroll, they leave.",
+   "kicker": "Hole 2",
+   "headline": "No *clear offer.*",
+   "icon": "x"
+  },
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line3.wav",
+   "say": "Hole number three. Nobody follows up. The enquiry just sits there.",
+   "kicker": "Hole 3",
+   "headline": "No *follow-up.*",
+   "visual": {
+    "type": "delay",
+    "enquiry": "11:15 AM",
+    "called": "Never",
+    "gap": "no call back"
+   }
+  },
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line4.wav",
+   "say": "Fix the holes first. Then add more water.",
+   "kicker": "The order matters",
+   "headline": "Fix the holes. *Then* scale.",
+   "icon": "check"
+  },
+  {
+   "audio": "voice/2026-12-30-reel-leaky-bucket-line5.wav",
+   "say": "Comment BUCKET, and we'll find the holes in your funnel, for free.",
+   "kicker": "Free funnel check",
+   "headline": "Comment *BUCKET*",
+   "visual": {
+    "type": "cta",
+    "word": "BUCKET"
+   }
+  }
+ ]
+}
