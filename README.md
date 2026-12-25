@@ -48,3 +48,9 @@ Pixabay: with the repo secret `PIXABAY_API_KEY` (free key from pixabay.com/api/d
 ## Beat-cut kinetic reels — `kinetic.py`
 One word per music beat, cream/black flashes, gold accent words, logo end card (concept from the owner's 9 Dec reference, `references/2026-12-09-beat-cut-reference-sheet.png`).
 `python3 kinetic.py kinetic_example.json media/<date>-<slug>.mp4` (~10 s render). Spec: `music`, `cuts` (beat times), `beats: [{word, top?, bg: cream|dark, gold?, logo?}]`. Swap the words; keep `cuts` when reusing the same track.
+
+## Venkat's cloned voice — `clone.py`
+Zero-shot voice cloning (ZipVoice via sherpa-onnx, CPU, ~1 min per 15 s of speech): `python3 clone.py "Script text." out.wav 1.1`.
+Reference: `voice/venkat-prompt.wav` + its exact transcript in `clone.py` (the `voice/` folder is git-ignored: the repo is public).
+Models in `~/models/zipvoice/` from github.com/k2-fsa/sherpa-onnx/releases (tts-models: sherpa-onnx-zipvoice-distill-int8-zh-en-emilia, lexicon-en-us.txt; vocoder-models: vocos_24khz.onnx).
+In a reel spec, give a scene `"audio": "voice/<clip>.wav"` to use a recorded or cloned clip instead of the Kokoro voice.
