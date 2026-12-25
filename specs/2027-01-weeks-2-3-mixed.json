@@ -1,0 +1,21 @@
+[
+ {"out": "media/2027-01-05-cpl-down.jpg", "template": "stat", "series": "Client result", "value": "80%", "arrow": "down",
+  "kicker": "Real result · career-mentor client", "headline": "lower cost per lead, *same budget.*", "chip": "Up to · same ad spend", "cta": "Book a free review"},
+ {"out": "media/2027-01-06-which-number-is-real.jpg", "template": "cinematic", "series": "Conversion tracking", "photo": "photos/2026-12-11-acp-data.jpg",
+  "kicker": "For businesses running Google & Meta ads", "headline": "Which number is *real?*", "cta": "Book a free review",
+  "chips": [{"x": 92, "y": 300, "label": "Google & Meta Ads", "value": "48 conversions", "icon": "chart", "tone": "gold", "rot": -3},
+            {"x": 470, "y": 560, "label": "Your sales team", "value": "19 real leads", "icon": "phone", "tone": "down", "rot": 2}]},
+ {"out": "media/2027-01-11-enquiries-go-cold.jpg", "template": "arch", "series": "Real estate", "photo": "photos/2026-12-09-re-building.jpg",
+  "kicker": "For real estate developers & brokers", "headline": "Enquiries go cold *in an hour.*", "cta": "Fix your follow-up", "size": 80,
+  "chips": [{"x": 60, "y": 330, "label": "Site-visit enquiry", "value": "10:04 AM", "icon": "calendar", "tone": "gold", "rot": -3},
+            {"x": 590, "y": 610, "label": "Called back", "value": "11:10 · cold", "icon": "phone", "tone": "cold", "rot": 3}]},
+ {"out": "media/2027-01-12-one-ad.jpg", "template": "cinematic", "series": "D2C & ecommerce", "photo": "photos/2026-12-23-d2c-parcel-crop.jpg",
+  "kicker": "For D2C & ecommerce brands", "headline": "One ad can't carry *your brand.*", "cta": "Try the free Ad Channel Planner",
+  "chips": [{"x": 92, "y": 230, "label": "Same ad, week 8", "value": "ROAS ↓", "icon": "megaphone", "tone": "down", "rot": -3},
+            {"x": 610, "y": 380, "label": "Test", "value": "Reviews", "icon": "users", "tone": "gold", "tile": true, "rot": 2},
+            {"x": 640, "y": 560, "label": "Test", "value": "Offer", "icon": "target", "tone": "gold", "tile": true, "rot": -2},
+            {"x": 600, "y": 740, "label": "Test", "value": "Demo", "icon": "spark", "tone": "gold", "tile": true, "rot": 3}]},
+ {"out": "media/2027-01-15-ninety-days.jpg", "template": "roadmap", "series": "Performance marketing",
+  "kicker": "For owners starting paid ads", "headline": "Real results take *90 days.*", "cta": "Book a free review",
+  "phases": [{"days": "1–30", "label": "Set up & track"}, {"days": "31–60", "label": "Test"}, {"days": "61–90", "label": "Scale"}]}
+]

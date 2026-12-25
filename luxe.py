@@ -318,7 +318,60 @@ def card_html(spec, logo_src, size):
 <div class="in"><div class="top"><img src="{design.logo_uri(logo_src)}">{meta}</div>
 {content}
 <div class="foot"><span>digitaldignity.in</span><span class="cta">{html.escape(spec.get('cta', 'Learn more'))} &nbsp;→</span></div></div>
-<div class="grain"></div></div></body></html>"""
+{chips_html(spec)}<div class="grain"></div></div></body></html>"""
+
+
+CHIP_CSS = """<style>
+.chipx{position:absolute;z-index:7;display:flex;align-items:center;gap:18px;padding:20px 26px 20px 20px;border-radius:22px;
+  background:rgba(20,17,13,.88);border:1px solid rgba(217,164,65,.5);box-shadow:0 18px 44px rgba(0,0,0,.5);white-space:nowrap;
+  backdrop-filter:blur(6px)}
+.chipx.light{background:rgba(255,255,255,.95);border-color:rgba(0,0,0,.06)}
+.chipx .ci{width:58px;height:58px;border-radius:16px;display:grid;place-items:center;background:rgba(217,164,65,.16);color:#D9A441}
+.chipx.light .ci{background:#121212}
+.chipx .cl{font-size:17px;letter-spacing:2.5px;text-transform:uppercase;font-weight:700;color:rgba(243,238,230,.65)}
+.chipx.light .cl{color:#6b6253}
+.chipx .cv{font-family:Display,serif;font-size:50px;line-height:1.02;color:#F3EEE6;font-variant-numeric:lining-nums}
+.chipx.light .cv{color:#121212}
+.chipx .cv.gold{color:#E5AB33} .chipx .cv.cold{color:#7F95BD} .chipx .cv.down{color:#E0614F} .chipx .cv.ok{color:#5BBF8A}
+.chipx.tile{flex-direction:column;gap:10px;padding:22px 26px;min-width:170px}
+</style>"""
+
+
+def chips_html(spec):
+    if not spec.get("chips"):
+        return ""
+    out = [CHIP_CSS]
+    for c in spec["chips"]:
+        ic = design.icon(c["icon"], 32, 2.2) if c.get("icon") else ""
+        cls = "chipx" + (" light" if c.get("light") else "") + (" tile" if c.get("tile") else "")
+        out.append(f'<div class="{cls}" style="left:{c["x"]}px;top:{c["y"]}px;transform:rotate({c.get("rot", 0)}deg)">'
+                   f'{"<div class=ci>" + ic + "</div>" if ic else ""}<div><div class="cl">{html.escape(c.get("label", ""))}</div>'
+                   f'<div class="cv {c.get("tone", "")}">{html.escape(c.get("value", ""))}</div></div></div>')
+    return "".join(out)
+
+
+def t_stat(s):
+    """One giant number on gold: value, arrow (down|up), line under it, chip."""
+    arrow = {"down": "↓", "up": "↑"}.get(s.get("arrow"), "")
+    css = """<style>
+.c{background:radial-gradient(120% 90% at 50% 30%,#F2C14E 0%,#E5AB33 45%,#C98B1E 100%)}
+.c .meta,.c .meta b,.c .foot,.c .cta{color:#121212;border-color:#121212}
+.frame{border-color:rgba(18,18,18,.35)}
+.mid{flex:1;display:flex;flex-direction:column;justify-content:center}
+.kick{font-size:20px;letter-spacing:6px;text-transform:uppercase;color:#121212;font-weight:700;margin-bottom:18px}
+.big{font-family:Display,serif;font-variant-numeric:lining-nums;font-size:420px;line-height:.82;color:#121212;letter-spacing:-12px;display:flex;align-items:flex-start}
+.big .ar{font-family:Sans;font-size:180px;margin:40px 0 0 24px;color:#fff}
+.under{font-family:Display,serif;font-size:92px;line-height:1;color:#121212;margin-top:20px}
+.under em{font-style:italic;color:#fff}
+.chip2{display:inline-flex;margin-top:46px;font-size:24px;font-weight:700;letter-spacing:3px;text-transform:uppercase;padding:16px 26px;border-radius:40px;background:#121212;color:#E5AB33;align-self:flex-start}
+.top img{background:#0d0c0a;padding:12px 18px;border-radius:12px;height:74px}
+</style>"""
+    return (css, f"""<div class="mid"><div class="kick">{fmt(s.get('kicker'))}</div>
+<div class="big">{html.escape(s['value'])}<span class="ar">{arrow}</span></div>
+<div class="under">{fmt(s['headline']).replace('class="g"', '')}</div><div class="chip2">{html.escape(s.get('chip', ''))}</div></div>""")
+
+
+TEMPLATES["stat"] = t_stat
 
 
 def card(spec, out, logo_src=os.path.join(design.HERE, "logo.png"), size=(1080, 1350)):

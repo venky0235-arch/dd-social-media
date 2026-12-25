@@ -1,0 +1,37 @@
+{
+ "logo": "logo.png",
+ "voice": "am_michael",
+ "series": "Marketing automation",
+ "scenes": [
+  {
+   "kicker": "10:04 PM",
+   "headline": "A new enquiry *just came in.*",
+   "icon": "phone",
+   "say": "Ten oh four P M. A new enquiry just came in from your ad.",
+   "cap": "10:04 PM. A new enquiry just came in from your ad."
+  },
+  {
+   "kicker": "Nobody replies",
+   "headline": "By morning, they've *moved on.*",
+   "icon": "clock",
+   "say": "Nobody replies. By morning, they have already called someone else."
+  },
+  {
+   "kicker": "The fix",
+   "headline": "Reply in *5 minutes.*",
+   "items": [
+    "Instant WhatsApp reply",
+    "Qualifying questions in the form",
+    "Call back within 5 minutes"
+   ],
+   "say": "The fix. Send an instant WhatsApp reply. Ask qualifying questions in the form. And call back within five minutes."
+  },
+  {
+   "kicker": "Digital Dignity",
+   "headline": "We set it up *for you.*",
+   "say": "We set it up for you. Digital Dignity dot in.",
+   "cap": "We set it up for you. digitaldignity.in",
+   "button": "Book a free review"
+  }
+ ]
+}
