@@ -1,5 +1,7 @@
-# Downloads Unsplash stock photos listed in photos/requests.txt ("slug | search query" per line)
-# into photos/<slug>.jpg, with credit in photos/<slug>.txt. Needs repo secret UNSPLASH_ACCESS_KEY.
+# Downloads stock photos listed in photos/requests.txt into photos/<slug>.jpg, with credit in photos/<slug>.txt.
+# Line format: "slug | search query" (Unsplash, then Pixabay if Unsplash has no new photo)
+#          or: "slug | search query | pixabay" (Pixabay only).
+# Secrets: UNSPLASH_ACCESS_KEY (required), PIXABAY_API_KEY (optional; Pixabay is skipped without it).
 name: stock-photos
 on:
   push:
@@ -15,28 +17,55 @@ jobs:
       - name: Fetch photos
         env:
           KEY: ${{ secrets.UNSPLASH_ACCESS_KEY }}
+          PIXABAY_KEY: ${{ secrets.PIXABAY_API_KEY }}
         run: |
           set -euo pipefail
           [ -n "$KEY" ] || { echo "UNSPLASH_ACCESS_KEY secret is missing"; exit 1; }
           touch photos/used.txt
-          while IFS='|' read -r slug query; do
-            slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs)
-            case "$slug" in ''|\#*) continue;; esac
-            [ -z "$query" ] || [ -f "photos/$slug.jpg" ] && continue
+
+          unsplash() { # $1 slug, $2 query; returns 1 when no new photo
             code=$(curl -s -o /tmp/res.json -w '%{http_code}' -H "Authorization: Client-ID $KEY" -G https://api.unsplash.com/search/photos \
-              --data-urlencode "query=$query" -d orientation=portrait -d per_page=20 -d content_filter=high)
+              --data-urlencode "query=$2" -d orientation=portrait -d per_page=20 -d content_filter=high)
             [ "$code" = 200 ] || { echo "Unsplash API HTTP $code: $(head -c 300 /tmp/res.json)"; exit 1; }
-            json=$(cat /tmp/res.json)
             # first result not used before, so the feed never repeats a photo
-            pick=$(echo "$json" | jq -c --rawfile used photos/used.txt \
-              '[.results[] | select(.id as $i | ($used | split("\n") | index($i)) | not)][0] // empty')
-            [ -n "$pick" ] || { echo "no new photo for: $query"; continue; }
-            curl -sfL "$(echo "$pick" | jq -r '.urls.raw')&w=1440&fm=jpg&q=85" -o "photos/$slug.jpg"
+            pick=$(jq -c --rawfile used photos/used.txt \
+              '[.results[] | select(.id as $i | ($used | split("\n") | index($i)) | not)][0] // empty' /tmp/res.json)
+            [ -n "$pick" ] || return 1
+            curl -sfL "$(echo "$pick" | jq -r '.urls.raw')&w=1440&fm=jpg&q=85" -o "photos/$1.jpg"
             # Unsplash API guidelines: register the download
             curl -sf -H "Authorization: Client-ID $KEY" "$(echo "$pick" | jq -r '.links.download_location')" > /dev/null || true
-            echo "$pick" | jq -r '"Photo by \(.user.name) on Unsplash: \(.user.links.html)?utm_source=digital_dignity&utm_medium=referral"' > "photos/$slug.txt"
+            echo "$pick" | jq -r '"Photo by \(.user.name) on Unsplash: \(.user.links.html)?utm_source=digital_dignity&utm_medium=referral"' > "photos/$1.txt"
             echo "$pick" | jq -r '.id' >> photos/used.txt
-            echo "fetched $slug <- $query"
+          }
+
+          pixabay() { # $1 slug, $2 query; returns 1 when no key or no new photo
+            [ -n "$PIXABAY_KEY" ] || { echo "PIXABAY_API_KEY not set, skipping Pixabay"; return 1; }
+            code=$(curl -s -o /tmp/pix.json -w '%{http_code}' -G https://pixabay.com/api/ --data-urlencode "key=$PIXABAY_KEY" \
+              --data-urlencode "q=$2" -d image_type=photo -d orientation=vertical -d safesearch=true -d per_page=20)
+            [ "$code" = 200 ] || { echo "Pixabay API HTTP $code: $(head -c 300 /tmp/pix.json)"; exit 1; }
+            # Pixabay ids are stored as "pixabay:<id>" so they never clash with Unsplash ids
+            pick=$(jq -c --rawfile used photos/used.txt \
+              '[.hits[] | select(("pixabay:" + (.id|tostring)) as $i | ($used | split("\n") | index($i)) | not)][0] // empty' /tmp/pix.json)
+            [ -n "$pick" ] || return 1
+            # Pixabay terms: download and host the file, never hotlink
+            curl -sfL "$(echo "$pick" | jq -r '.largeImageURL')" -o "photos/$1.jpg"
+            echo "$pick" | jq -r '"Photo by \(.user) on Pixabay: \(.pageURL)"' > "photos/$1.txt"
+            echo "$pick" | jq -r '"pixabay:\(.id)"' >> photos/used.txt
+          }
+
+          while IFS='|' read -r slug query source; do
+            slug=$(echo "$slug" | xargs); query=$(echo "$query" | xargs); source=$(echo "${source:-}" | xargs)
+            case "$slug" in ''|\#*) continue;; esac
+            [ -z "$query" ] || [ -f "photos/$slug.jpg" ] && continue
+            if [ "$source" = pixabay ]; then
+              pixabay "$slug" "$query" && echo "fetched $slug <- $query (Pixabay)" || echo "no new photo for: $query"
+            elif unsplash "$slug" "$query"; then
+              echo "fetched $slug <- $query (Unsplash)"
+            elif pixabay "$slug" "$query"; then
+              echo "fetched $slug <- $query (Pixabay fallback)"
+            else
+              echo "no new photo for: $query"
+            fi
           done < photos/requests.txt
       - name: Commit
         run: |
