@@ -54,6 +54,9 @@ def scene_html(sc, dur, speech, t0, total, logo_src, last, idx=0, series=""):
                if sc.get("photo") else "")
     if bgphoto:
         ghost = ""
+    if sc.get("visual"):
+        import visuals
+        ghost = visuals.render(sc["visual"], dur)
     p0, p1 = t0 / total * 100, (t0 + dur) / total * 100
     return f"""<!doctype html><html><head><meta charset="utf-8"><style>{design.base_css(W, H)}
 @keyframes drift{{from{{background-position:0 0,0 0}}to{{background-position:0 -72px,-72px 0}}}}
