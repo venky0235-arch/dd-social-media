@@ -1,0 +1,10 @@
+[{"bg":"media/concept/stethoscope.jpg","out":"media/concept/2026-12-29-clinic-search.jpg",
+  "small":"Before patients call,","big":"they search.","big_size":120,"cta":"Free clinic ads review"},
+ {"bg":"media/concept/crossroads.jpg","out":"media/concept/2026-12-31-pick-your-road.jpg",
+  "small":"Google or Meta?","big":"Pick your road.","big_size":110,"cta":"Free Ad Channel Planner",
+  "labels":[["Google Ads",231,768,40],["Meta Ads",818,768,860]]},
+ {"bg":"media/concept/scale.jpg","out":"media/concept/2027-01-01-cheap-leads.jpg",
+  "small":"Cheap leads.","big":"Costly mistake.","big_size":104,"cta":"Free numbers review",
+  "labels":[["100 cheap leads",203,770,260],["1 real customer",839,830,540]]},
+ {"bg":"media/concept/compass.jpg","out":"media/concept/2027-01-02-plan-2027.jpg",
+  "small":"Don't guess 2027.","big":"Plan it.","big_size":140,"cta":"Free growth consultation"}]
