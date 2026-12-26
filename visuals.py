@@ -84,12 +84,13 @@ def delay(v):
 
 
 def versus(v):
+    fs = 96 if max(len(v['left'][1]), len(v['right'][1])) <= 6 else 72  # long words must fit two cards side by side
     return f"""<div style="{BOX};gap:40px">
 <div class="vc" style="padding:40px 46px;text-align:center;animation:vin .5s .2s both"><div class="vl">{html.escape(v['left'][0])}</div>
-<div class="vn gd" style="font-size:96px">{html.escape(v['left'][1])}</div></div>
+<div class="vn gd" style="font-size:{fs}px">{html.escape(v['left'][1])}</div></div>
 <div class="vn" style="font-size:90px;color:{GOLD};animation:pop .4s .9s both">≠</div>
 <div class="vc" style="padding:40px 46px;text-align:center;animation:vin .5s 1.2s both"><div class="vl">{html.escape(v['right'][0])}</div>
-<div class="vn bad" style="font-size:96px">{html.escape(v['right'][1])}</div></div></div>"""
+<div class="vn bad" style="font-size:{fs}px">{html.escape(v['right'][1])}</div></div></div>"""
 
 
 def cta(v):

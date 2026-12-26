@@ -1,0 +1,58 @@
+{
+ "logo": "logo.png",
+ "series": "Client result",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-09-reel-client-result-line0.wav",
+   "say": "Same ad budget… and the cost per lead dropped by up to eighty percent.",
+   "kicker": "Real client result",
+   "headline": "Same budget. *Up to 80% lower* cost per lead.",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Ad budget",
+     "Same"
+    ],
+    "right": [
+     "Cost per lead",
+     "−80%"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-09-reel-client-result-line1.wav",
+   "say": "That's what one of our career-mentor clients saw.",
+   "kicker": "Career-mentor client",
+   "headline": "A *real* client result.",
+   "icon": "users"
+  },
+  {
+   "audio": "voice/2027-01-09-reel-client-result-line2.wav",
+   "say": "Here's what we check first in any ad account.",
+   "kicker": "What we check first",
+   "headline": "Where is the *money going?*",
+   "items": [
+    "Where the budget really goes",
+    "Which ads bring real enquiries",
+    "Where money is leaking"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-09-reel-client-result-line3.wav",
+   "say": "Most accounts don't need a bigger budget. They need a sharper one.",
+   "kicker": "The lesson",
+   "headline": "Not bigger. *Sharper.*",
+   "icon": "target"
+  },
+  {
+   "audio": "voice/2027-01-09-reel-client-result-line4.wav",
+   "say": "Comment RESULTS, and we'll review your ad account for free.",
+   "kicker": "Free account review",
+   "headline": "Comment *RESULTS*",
+   "visual": {
+    "type": "cta",
+    "word": "RESULTS"
+   }
+  }
+ ]
+}

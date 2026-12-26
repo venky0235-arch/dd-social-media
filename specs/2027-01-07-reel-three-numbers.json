@@ -1,0 +1,58 @@
+{
+ "logo": "logo.png",
+ "series": "Ad reporting",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-07-reel-three-numbers-line0.wav",
+   "say": "Cheap clicks look great on a slide… but your bank account doesn't care.",
+   "kicker": "Planning 2027?",
+   "headline": "Cheap clicks *don't pay bills.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Looks good",
+     "Clicks"
+    ],
+    "right": [
+     "Pays bills",
+     "Customers"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-07-reel-three-numbers-line1.wav",
+   "say": "In twenty twenty-seven, track three numbers instead.",
+   "kicker": "Track these",
+   "headline": "*3 numbers* that matter.",
+   "icon": "chart"
+  },
+  {
+   "audio": "voice/2027-01-07-reel-three-numbers-line2.wav",
+   "say": "Cost per qualified lead. Cost per customer. And revenue from each ad channel.",
+   "kicker": "The three",
+   "headline": "Track *these instead.*",
+   "items": [
+    "Cost per qualified lead",
+    "Cost per customer",
+    "Revenue per ad channel"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-07-reel-three-numbers-line3.wav",
+   "say": "Impressions and followers are nice to have. They don't pay salaries.",
+   "kicker": "Remember",
+   "headline": "Nice to have. *Not the goal.*",
+   "icon": "x"
+  },
+  {
+   "audio": "voice/2027-01-07-reel-three-numbers-line4.wav",
+   "say": "Comment NUMBERS, and we'll review your ad reports for free.",
+   "kicker": "Free report review",
+   "headline": "Comment *NUMBERS*",
+   "visual": {
+    "type": "cta",
+    "word": "NUMBERS"
+   }
+  }
+ ]
+}

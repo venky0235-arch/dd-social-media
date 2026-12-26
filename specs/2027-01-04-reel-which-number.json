@@ -1,0 +1,58 @@
+{
+ "logo": "logo.png",
+ "series": "Ad tracking",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-04-reel-which-number-line0.wav",
+   "say": "Meta says two hundred and forty leads. Google says one eighty… and your sales team counted one hundred and ten?",
+   "kicker": "Ad reports",
+   "headline": "Which number *is real?*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Meta + Google",
+     "420 leads"
+    ],
+    "right": [
+     "Sales team",
+     "110"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-04-reel-which-number-line1.wav",
+   "say": "Both platforms count the same people. And neither of them knows who actually bought.",
+   "kicker": "Why it happens",
+   "headline": "Same people, *counted twice.*",
+   "icon": "users"
+  },
+  {
+   "audio": "voice/2027-01-04-reel-which-number-line2.wav",
+   "say": "So count from your own records. Every enquiry, with its source, in one sheet or CRM.",
+   "kicker": "The fix",
+   "headline": "Count from *your own records.*",
+   "items": [
+    "Every enquiry logged",
+    "Source of each one",
+    "Real or junk, marked weekly"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-04-reel-which-number-line3.wav",
+   "say": "Then put more budget only behind the ads that bring real customers.",
+   "kicker": "Then",
+   "headline": "Scale what *actually sells.*",
+   "icon": "target"
+  },
+  {
+   "audio": "voice/2027-01-04-reel-which-number-line4.wav",
+   "say": "Comment REAL, and we'll show you how to set it up.",
+   "kicker": "Free setup help",
+   "headline": "Comment *REAL*",
+   "visual": {
+    "type": "cta",
+    "word": "REAL"
+   }
+  }
+ ]
+}

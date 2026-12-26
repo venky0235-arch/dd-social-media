@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "Real estate",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-05-reel-real-estate-ads-line0.wav",
+   "say": "Builders are negotiating again… so why are you still running the same ads?",
+   "photo": "photos/2026-12-09-re-building.jpg",
+   "kicker": "Developers & brokers",
+   "headline": "Slow market. *Same old ads?*"
+  },
+  {
+   "audio": "voice/2027-01-05-reel-real-estate-ads-line1.wav",
+   "say": "In a slow market, you need buyers who are ready to visit. Not just people who clicked.",
+   "photo": "photos/2026-12-09-re-agent.jpg",
+   "kicker": "What changes",
+   "headline": "Find buyers *ready to visit.*"
+  },
+  {
+   "audio": "voice/2027-01-05-reel-real-estate-ads-line2.wav",
+   "say": "Use Meta lead forms with two qualifying questions. Budget, and when they plan to buy.",
+   "photo": "photos/2026-12-09-re-phone.jpg",
+   "kicker": "Meta ads",
+   "headline": "Lead forms that *qualify.*"
+  },
+  {
+   "audio": "voice/2027-01-05-reel-real-estate-ads-line3.wav",
+   "say": "And run Google Search ads on your project name and location. Those people are already looking.",
+   "photo": "photos/2026-12-09-re-keys.jpg",
+   "kicker": "Google ads",
+   "headline": "Catch buyers *already searching.*"
+  },
+  {
+   "audio": "voice/2027-01-05-reel-real-estate-ads-line4.wav",
+   "say": "Selling a project? Comment VISIT, and we'll review your ads for free.",
+   "kicker": "Free ads review",
+   "headline": "Comment *VISIT*",
+   "button": "Comment VISIT 👇"
+  }
+ ],
+ "style": "cinematic"
+}

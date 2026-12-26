@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "Family business",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-08-reel-family-business-line0.wav",
+   "say": "Your father thinks ads are a waste of money?",
+   "photo": "photos/2026-12-11-acp-owner.jpg",
+   "kicker": "Family business",
+   "headline": "Dad thinks ads are *a waste?*"
+  },
+  {
+   "audio": "voice/2027-01-08-reel-family-business-line1.wav",
+   "say": "He's not wrong to ask. He just wants to see where the money went.",
+   "photo": "photos/2026-12-26-consult-man.jpg",
+   "kicker": "Fair question",
+   "headline": "Show *where the money went.*"
+  },
+  {
+   "audio": "voice/2027-01-08-reel-family-business-line2.wav",
+   "say": "So show him one page every month. What you spent, how many enquiries came in, and how many became customers.",
+   "photo": "photos/2026-12-11-acp-data.jpg",
+   "kicker": "One page a month",
+   "headline": "Spend. Enquiries. *Customers.*"
+  },
+  {
+   "audio": "voice/2027-01-08-reel-family-business-line3.wav",
+   "say": "When the numbers are clear, the budget conversation gets a lot easier.",
+   "photo": "photos/2026-12-11-acp-owner.jpg",
+   "kicker": "The result",
+   "headline": "Clear numbers. *Easier yes.*"
+  },
+  {
+   "audio": "voice/2027-01-08-reel-family-business-line4.wav",
+   "say": "Running ads for the family business? Comment REPORT, and we'll help you build that page.",
+   "kicker": "Free help",
+   "headline": "Comment *REPORT*",
+   "button": "Comment REPORT 👇"
+  }
+ ],
+ "style": "cinematic"
+}

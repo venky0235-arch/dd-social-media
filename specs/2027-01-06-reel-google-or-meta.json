@@ -1,0 +1,51 @@
+{
+ "logo": "logo.png",
+ "series": "Performance marketing",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-06-reel-google-or-meta-line0.wav",
+   "say": "Google Ads or Meta Ads… which one should you start with?",
+   "kicker": "The big question",
+   "headline": "Google or *Meta first?*",
+   "icon": "megaphone"
+  },
+  {
+   "audio": "voice/2027-01-06-reel-google-or-meta-line1.wav",
+   "say": "Ask one question. Are people already searching for what you sell?",
+   "kicker": "Ask this",
+   "headline": "Are people *searching for it?*",
+   "icon": "search"
+  },
+  {
+   "audio": "voice/2027-01-06-reel-google-or-meta-line2.wav",
+   "say": "If yes, start with Google Search. You catch people who are ready to buy right now.",
+   "kicker": "If yes",
+   "headline": "Start with *Google Search.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Searching?",
+     "Google"
+    ],
+    "right": [
+     "Not yet?",
+     "Meta"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-06-reel-google-or-meta-line3.wav",
+   "say": "If not, start with Meta. You show people something they didn't know they needed.",
+   "kicker": "If not",
+   "headline": "Start with *Meta.*",
+   "icon": "spark"
+  },
+  {
+   "audio": "voice/2027-01-06-reel-google-or-meta-line4.wav",
+   "say": "Still not sure? Try our free Ad Channel Planner. The link is in our bio.",
+   "kicker": "Free tool",
+   "headline": "Try the *Ad Channel Planner*",
+   "button": "Link in bio 👆"
+  }
+ ]
+}
