@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "D2C & ecommerce",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-12-reel-retargeting-line0.wav",
+   "say": "Most people who visit your store… leave without buying. Then what?",
+   "photo": "photos/2026-12-23-d2c-shop-b.jpg",
+   "kicker": "D2C brands",
+   "headline": "They visited. *Then left.*"
+  },
+  {
+   "audio": "voice/2027-01-12-reel-retargeting-line1.wav",
+   "say": "That's where retargeting comes in. Ads shown only to people who already know you.",
+   "photo": "photos/2026-12-23-d2c-laptop.jpg",
+   "kicker": "Retargeting",
+   "headline": "Ads for people who *know you.*"
+  },
+  {
+   "audio": "voice/2027-01-12-reel-retargeting-line2.wav",
+   "say": "Show them what they looked at. Add a review from a real customer. Make the next step easy.",
+   "photo": "photos/2026-12-23-d2c-pack-b.jpg",
+   "kicker": "What to show",
+   "headline": "Remind. Reassure. *Make it easy.*"
+  },
+  {
+   "audio": "voice/2027-01-12-reel-retargeting-line3.wav",
+   "say": "Just keep it small, and cap how often people see it. Nobody likes being followed.",
+   "photo": "photos/2026-12-23-d2c-shop-b.jpg",
+   "kicker": "One rule",
+   "headline": "Small budget. *Capped frequency.*"
+  },
+  {
+   "audio": "voice/2027-01-12-reel-retargeting-line4.wav",
+   "say": "Comment AGAIN, and we'll plan your retargeting for free.",
+   "kicker": "Free retargeting plan",
+   "headline": "Comment *AGAIN*",
+   "button": "Comment AGAIN 👇"
+  }
+ ],
+ "style": "cinematic"
+}

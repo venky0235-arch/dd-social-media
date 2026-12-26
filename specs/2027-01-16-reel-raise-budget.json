@@ -1,0 +1,48 @@
+{
+ "logo": "logo.png",
+ "series": "Performance marketing",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-16-reel-raise-budget-line0.wav",
+   "say": "When is it actually safe to raise your ad budget?",
+   "kicker": "Budget question",
+   "headline": "Ready to *spend more?*",
+   "icon": "megaphone"
+  },
+  {
+   "audio": "voice/2027-01-16-reel-raise-budget-line1.wav",
+   "say": "Check three signs first.",
+   "kicker": "Three signs",
+   "headline": "Check *3 signs.*",
+   "icon": "check"
+  },
+  {
+   "audio": "voice/2027-01-16-reel-raise-budget-line2.wav",
+   "say": "One, your cost per lead has been steady for a few weeks. Two, your team can handle more calls. Three, you trust your tracking.",
+   "kicker": "The signs",
+   "headline": "All three *must be true.*",
+   "items": [
+    "Steady cost per lead",
+    "Team can handle more calls",
+    "Tracking you trust"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-16-reel-raise-budget-line3.wav",
+   "say": "Then raise it slowly. Around twenty percent at a time, and watch the numbers.",
+   "kicker": "How to raise it",
+   "headline": "Raise it *slowly.*",
+   "icon": "chart"
+  },
+  {
+   "audio": "voice/2027-01-16-reel-raise-budget-line4.wav",
+   "say": "Comment SCALE, and we'll tell you if your account is ready.",
+   "kicker": "Free readiness check",
+   "headline": "Comment *SCALE*",
+   "visual": {
+    "type": "cta",
+    "word": "SCALE"
+   }
+  }
+ ]
+}

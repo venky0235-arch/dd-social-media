@@ -1,0 +1,42 @@
+{
+ "logo": "logo.png",
+ "series": "Education & coaching",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-13-reel-admissions-ads-line0.wav",
+   "say": "Admissions season is starting… and parents are already comparing institutes online.",
+   "photo": "photos/2026-12-18-edu-counsel.jpg",
+   "kicker": "Schools & coaching",
+   "headline": "Admissions season *has started.*"
+  },
+  {
+   "audio": "voice/2027-01-13-reel-admissions-ads-line1.wav",
+   "say": "Start your ads before they decide, not after.",
+   "photo": "photos/2026-12-18-edu-class.jpg",
+   "kicker": "Timing",
+   "headline": "Before they *decide.*"
+  },
+  {
+   "audio": "voice/2027-01-13-reel-admissions-ads-line2.wav",
+   "say": "Use Google Search for parents searching your course and area. And Meta to reach families nearby who haven't searched yet.",
+   "photo": "photos/2026-12-18-student.jpg",
+   "kicker": "Two channels",
+   "headline": "Search *plus* Meta."
+  },
+  {
+   "audio": "voice/2027-01-13-reel-admissions-ads-line3.wav",
+   "say": "Then track counselling calls and admissions. Not just enquiry forms.",
+   "photo": "photos/2026-12-18-edu-counsel.jpg",
+   "kicker": "Track this",
+   "headline": "Track *admissions*, not forms."
+  },
+  {
+   "audio": "voice/2027-01-13-reel-admissions-ads-line4.wav",
+   "say": "Running an institute? Comment ADMISSIONS, and we'll review your ads for free.",
+   "kicker": "Free ads review",
+   "headline": "Comment *ADMISSIONS*",
+   "button": "Comment ADMISSIONS 👇"
+  }
+ ],
+ "style": "cinematic"
+}

@@ -1,0 +1,58 @@
+{
+ "logo": "logo.png",
+ "series": "Google Ads",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-11-reel-rising-cpc-line0.wav",
+   "say": "Your Google Ads cost per click keeps going up… and nobody can tell you why?",
+   "kicker": "Google Ads",
+   "headline": "Why are your *clicks costlier?*",
+   "icon": "chart"
+  },
+  {
+   "audio": "voice/2027-01-11-reel-rising-cpc-line1.wav",
+   "say": "Google rewards ads that match what people searched, and a page that delivers on it.",
+   "kicker": "How Google decides",
+   "headline": "Relevance *wins the auction.*",
+   "icon": "search"
+  },
+  {
+   "audio": "voice/2027-01-11-reel-rising-cpc-line2.wav",
+   "say": "So fix the match. One theme per ad group. The search words in your ad. And a landing page that says the same thing.",
+   "kicker": "The fix",
+   "headline": "Fix the *match.*",
+   "items": [
+    "One theme per ad group",
+    "Search words in the ad",
+    "A matching landing page"
+   ]
+  },
+  {
+   "audio": "voice/2027-01-11-reel-rising-cpc-line3.wav",
+   "say": "Better relevance usually means you pay less for the same click.",
+   "kicker": "The result",
+   "headline": "Same click. *Lower price.*",
+   "visual": {
+    "type": "versus",
+    "left": [
+     "Messy account",
+     "More"
+    ],
+    "right": [
+     "Relevant ads",
+     "Less"
+    ]
+   }
+  },
+  {
+   "audio": "voice/2027-01-11-reel-rising-cpc-line4.wav",
+   "say": "Comment GOOGLE, and we'll check your account for free.",
+   "kicker": "Free account check",
+   "headline": "Comment *GOOGLE*",
+   "visual": {
+    "type": "cta",
+    "word": "GOOGLE"
+   }
+  }
+ ]
+}

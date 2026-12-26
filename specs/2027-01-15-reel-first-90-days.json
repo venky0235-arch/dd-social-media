@@ -1,0 +1,44 @@
+{
+ "logo": "logo.png",
+ "series": "Performance marketing",
+ "scenes": [
+  {
+   "audio": "voice/2027-01-15-reel-first-90-days-line0.wav",
+   "say": "Starting paid ads? Here's what the first ninety days should honestly look like.",
+   "kicker": "New to ads?",
+   "headline": "Your *first 90 days.*",
+   "icon": "calendar"
+  },
+  {
+   "audio": "voice/2027-01-15-reel-first-90-days-line1.wav",
+   "say": "Days one to thirty. Set up tracking, landing pages, and your first campaigns. Expect learning, not miracles.",
+   "kicker": "Days 1–30",
+   "headline": "Set up & *track.*",
+   "icon": "target"
+  },
+  {
+   "audio": "voice/2027-01-15-reel-first-90-days-line2.wav",
+   "say": "Days thirty-one to sixty. Test audiences, ads, and offers. Cut what doesn't work.",
+   "kicker": "Days 31–60",
+   "headline": "Test & *cut.*",
+   "icon": "funnel"
+  },
+  {
+   "audio": "voice/2027-01-15-reel-first-90-days-line3.wav",
+   "say": "Days sixty-one to ninety. Put more budget behind what brings real customers.",
+   "kicker": "Days 61–90",
+   "headline": "Scale *what works.*",
+   "icon": "chart"
+  },
+  {
+   "audio": "voice/2027-01-15-reel-first-90-days-line4.wav",
+   "say": "Anyone promising results in week one? Be careful. Comment PLAN, and we'll map your first ninety days.",
+   "kicker": "Free 90-day plan",
+   "headline": "Comment *PLAN*",
+   "visual": {
+    "type": "cta",
+    "word": "PLAN"
+   }
+  }
+ ]
+}
