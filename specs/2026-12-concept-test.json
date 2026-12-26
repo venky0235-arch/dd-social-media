@@ -1,0 +1,47 @@
+[
+ {
+  "bg": "media/concept/bucket.jpg",
+  "out": "media/concept/2026-12-30-leaky-bucket.jpg",
+  "small": "More budget won't fix it.",
+  "big": "Fix the holes first.",
+  "big_size": 84,
+  "cta": "Comment BUCKET for a free funnel check",
+  "labels": [
+   [
+    "Slow website",
+    371,
+    965,
+    80
+   ],
+   [
+    "No clear offer",
+    540,
+    844,
+    800
+   ],
+   [
+    "No follow-up",
+    748,
+    908,
+    800
+   ]
+  ]
+ },
+ {
+  "bg": "media/concept/megaphone.jpg",
+  "out": "media/concept/2026-12-28-two-lakh-zero-calls.jpg",
+  "small": "₹2 lakh on ads.",
+  "big": "Zero calls.",
+  "big_size": 120,
+  "sub": "Loud ads. Empty room. Fix what happens after the click.",
+  "cta": "Comment AUDIT for a free ad check",
+  "labels": [
+   [
+    "Your phone: silent",
+    300,
+    1085,
+    470
+   ]
+  ]
+ }
+]
