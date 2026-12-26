@@ -32,3 +32,12 @@ Never copy another brand's layout, wording, characters or photos one-to-one: ado
   two-line group centred; ONE type size (210 px Outfit Bold) for every beat, gold = colour only (no upsizing); script words chosen to fit
   that size (D2C?, students). Lesson: review every beat at FULL size before sending (small contact sheets hid the misalignment);
   pick words that fit the fixed size instead of auto-shrinking; don't offset centring for trailing punctuation (looks off-centre).
+
+## 2026-12-26 — "crazy designs" set: Diginomad puzzle bridge + desert arrow, DigitalHub chess 2027, Fleek search bar
+Owner: our cards are too basic next to these; match this level.
+- Each post is ONE rendered 3D / cinematic scene that *is* the message (brand ↔ audience gap bridged by gold puzzle pieces; figure carrying an arrow = direction; chess king among ad-platform pucks = strategy; person holding a giant search bar = new search rules). Not a template with a photo behind text.
+- AI/3D render quality: dramatic single light, haze, rim light, glossy gold vs dark stone/sand. Dark + one gold/yellow accent fits our palette.
+- Text is short and big: 2-line headline (small line + huge line), one tiny sub-line, logo centred top, a thin outlined pill CTA at the bottom. Labels on the scene ("Your Brand" / "Agency") explain the metaphor.
+- Light variant also works (DigitalHub peach, Fleek lilac): soft single-colour studio background + one hero object/person. Use for variety.
+- Carousels (1/6, 1/7) with "5 trends / 5 rules" hooks get the most saves and comments (93 likes vs 6) → add a weekly carousel.
+Adopted: Magnific-rendered hero scenes + our headline/logo overlay (exact text, brand fonts), from the 28 Dec batch onward.
