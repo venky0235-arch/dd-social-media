@@ -1,0 +1,105 @@
+[
+ {
+  "bg": "media/concept/megaphone.jpg",
+  "out": "media/v3/2026-12-28-zero-calls.jpg",
+  "small": "₹2 lakh on ads.",
+  "big": "Zero calls.",
+  "big_size": 120,
+  "cta": "Free ad check"
+ },
+ {
+  "bg": "media/concept/doctor-search-typed.jpg",
+  "out": "media/v3/2026-12-29-clinic-search.jpg",
+  "theme": "bar",
+  "band": "#E8F4EF",
+  "small": "Before patients call,",
+  "big": "they search you.",
+  "big_size": 92,
+  "cta": "Free clinic ads review"
+ },
+ {
+  "bg": "media/concept/bucket-gold.jpg",
+  "out": "media/v3/2026-12-30-leaky-bucket.jpg",
+  "theme": "light",
+  "align": "left",
+  "small": "More budget won't fix it.",
+  "big": "Fix the\nholes first.",
+  "big_size": 112,
+  "sub": "Slow site. No offer. No follow-up.",
+  "cta": "Free funnel check"
+ },
+ {
+  "bg": "media/concept/split-shrug.jpg",
+  "out": "media/v3/2026-12-31-meta-or-google.jpg",
+  "theme": "light",
+  "texts": [
+   [
+    "META?",
+    200,
+    330,
+    80,
+    "#FFFFFF",
+    "mm"
+   ],
+   [
+    "GOOGLE?",
+    860,
+    330,
+    76,
+    "#12100D",
+    "mm"
+   ]
+  ],
+  "cta": "Free Ad Channel Planner"
+ },
+ {
+  "bg": "#F5F2EC",
+  "out": "media/v3/2027-01-01-cheap-leads-1.jpg",
+  "theme": "light",
+  "page": "1/3",
+  "small": "Which lead is cheaper?",
+  "big": "₹150\nor\n₹400?",
+  "big_size": 190,
+  "accent": "#B8861E",
+  "cta": "Swipe  >>",
+  "y0": 330
+ },
+ {
+  "bg": "#F5F2EC",
+  "out": "media/v3/2027-01-01-cheap-leads-2.jpg",
+  "theme": "light",
+  "page": "2/3",
+  "small": "Example",
+  "big": "₹150 × 20 leads\n= ₹3,000",
+  "big_size": 96,
+  "accent": "#B8861E",
+  "sub": "per customer, if 1 in 20 buys\n\n₹400 × 5 leads = ₹2,000\nper customer, if 1 in 5 buys",
+  "sub_size": 44,
+  "cta": "Swipe  >>",
+  "y0": 380
+ },
+ {
+  "bg": "#12100D",
+  "out": "media/v3/2027-01-01-cheap-leads-3.jpg",
+  "page": "3/3",
+  "small": "Stop judging cost per lead.",
+  "big": "Judge cost\nper customer.",
+  "big_size": 110,
+  "cta": "Free numbers review",
+  "y0": 470
+ },
+ {
+  "bg": "media/concept/planning-wall.jpg",
+  "out": "media/v3/2027-01-02-plan-2027.jpg",
+  "align": "left",
+  "small": "Don't guess 2027.",
+  "big": "Plan it.",
+  "big_size": 150,
+  "cta": "Free growth consultation",
+  "theme": "bar",
+  "band": "#12100D",
+  "accent": "#E5AB33",
+  "ink": "#F5F2EC",
+  "cta_style": "outline"
+ }
+]
